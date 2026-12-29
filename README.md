@@ -2,7 +2,7 @@
 
 > Windows 11용 가벼운 텍스트·Markdown 편집기
 
-**현재 버전: `0.1.0-preview.2`**
+**현재 버전: `0.1.0-preview.3`**
 
 memoJANG은 메모장처럼 빠르고 익숙한 편집 경험에 Markdown과 표 미리 보기, 이미지 삽입, 창 캡처 제외 기능을 더한 .NET 10 WPF 앱입니다.
 
@@ -32,13 +32,13 @@ dotnet publish .\src\Memojang.App\Memojang.App.csproj -p:PublishProfile=PreviewF
 게시 결과:
 
 ```text
-artifacts\publish\Memojang-0.1.0-preview.2-win-x64\
+artifacts\publish\Memojang-0.1.0-preview.3-win-x64\
 ```
 
 배포할 때는 결과 폴더 안의 모든 파일을 함께 제공하세요. 현재 배포본은 Windows x64 전용 미리 보기 버전입니다.
 
 ```powershell
-Start-Process .\artifacts\publish\Memojang-0.1.0-preview.2-win-x64\Memojang.App.exe
+Start-Process .\artifacts\publish\Memojang-0.1.0-preview.3-win-x64\Memojang.App.exe
 ```
 
 ## 개발 환경
