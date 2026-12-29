@@ -153,4 +153,9 @@
   <data name="NoticeCaptureNotApplied" xml:space="preserve"><value>ক্যাপচার থেকে বাদ দেওয়া প্রয়োগ হয়নি। এই উইন্ডোটি স্ক্রিনশট, রেকর্ডিং ও স্ক্রিন শেয়ারিংয়ে দেখা যেতে পারে।</value></data>
   <data name="NoticeUndecodedBytes" xml:space="preserve"><value>{0} ফাইলের কিছু অংশ টেক্সট হিসেবে পড়া যায়নি এবং � হিসেবে দেখানো হয়েছে। মূল ফাইল রক্ষা করতে সংরক্ষণের সময় অন্য ফাইলের নাম চাওয়া হবে।</value></data>
   <data name="NoticeSessionDamaged" xml:space="preserve"><value>সংরক্ষিত সেশন পড়া যায়নি। এটি ওভাররাইট না করে রেখে দেওয়া হয়েছে: {0}</value></data>
+  <data name="NoticeReloadFailed" xml:space="preserve"><value>{0} ডিস্কে বদলে গেছে, কিন্তু আবার পড়া যায়নি। এখানে পুরোনো সংস্করণটি দেখানো হচ্ছে।</value></data>
+  <data name="PromptOverwriteChanged" xml:space="preserve"><value>আপনি খোলার পর অন্য একটি প্রোগ্রাম {0} বদলেছে। ওভাররাইট করলে সেই পরিবর্তনগুলো মুছে যাবে।</value></data>
+  <data name="ButtonOverwrite" xml:space="preserve"><value>ওভাররাইট করুন</value></data>
+  <data name="ButtonSaveAs" xml:space="preserve"><value>অন্য নামে সংরক্ষণ...</value></data>
+  <data name="ButtonCancel" xml:space="preserve"><value>বাতিল</value></data>
 </root>

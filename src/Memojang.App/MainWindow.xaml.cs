@@ -30,6 +30,7 @@ public partial class MainWindow : Window
     {
         _settingsStore = settingsStore;
         _sessionStore = sessionStore;
+        AskOverwriteChanged = ShowOverwriteChangedDialog;
         InitializeComponent();
         FlowDirection = UiText.FlowDirection;
         ApplyLocalizedText();

@@ -78,6 +78,13 @@ public partial class MainWindow
         EditorTextBox.Focus();
     }
 
+    // For tabs the user picks. Window activation checks only the visible tab, so a tab coming into view needs its own check.
+    private void SelectDocumentTab(DocumentTabState tab)
+    {
+        ActivateDocumentTab(tab);
+        CheckActiveDocumentForExternalChange();
+    }
+
     private void SwitchDocumentTab(int offset)
     {
         if (_activeDocumentTab is null || _documentTabs.Count < 2)
@@ -87,7 +94,7 @@ public partial class MainWindow
 
         int index = _documentTabs.IndexOf(_activeDocumentTab);
         int next = ((index + offset) % _documentTabs.Count + _documentTabs.Count) % _documentTabs.Count;
-        ActivateDocumentTab(_documentTabs[next]);
+        SelectDocumentTab(_documentTabs[next]);
     }
 
     private void CloseDocumentTab(DocumentTabState tab)
@@ -118,7 +125,7 @@ public partial class MainWindow
         }
 
         _activeDocumentTab = null;
-        ActivateDocumentTab(_documentTabs[Math.Min(removedIndex, _documentTabs.Count - 1)]);
+        SelectDocumentTab(_documentTabs[Math.Min(removedIndex, _documentTabs.Count - 1)]);
     }
 
     private bool ConfirmCloseAllTabs()
@@ -145,7 +152,8 @@ public partial class MainWindow
         PersistActiveDocumentState();
         DocumentTabState? originalTab = _activeDocumentTab;
 
-        foreach (DocumentTabState tab in _documentTabs.ToArray())
+        // Unchanged documents are left alone: rewriting them could undo another program's newer version.
+        foreach (DocumentTabState tab in _documentTabs.Where(tab => tab.HasUnsavedChanges).ToArray())
         {
             ActivateDocumentTab(tab);
             if (!SaveDocument(saveAs: false))
@@ -244,7 +252,7 @@ public partial class MainWindow
             Padding = new Thickness(12, 0, 6, 0),
             ToolTip = GetDocumentName(tab)
         };
-        titleButton.Click += (_, _) => ActivateDocumentTab(tab);
+        titleButton.Click += (_, _) => SelectDocumentTab(tab);
         Grid.SetColumn(titleButton, 0);
         layout.Children.Add(titleButton);
 

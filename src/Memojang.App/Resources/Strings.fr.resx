@@ -153,4 +153,9 @@
   <data name="NoticeCaptureNotApplied" xml:space="preserve"><value>L'exclusion de capture n'est pas appliquée. Cette fenêtre peut apparaître dans les captures, les enregistrements et le partage d'écran.</value></data>
   <data name="NoticeUndecodedBytes" xml:space="preserve"><value>Certaines parties de {0} n'ont pas pu être lues comme du texte et sont affichées par �. Pour protéger l'original, l'enregistrement demandera un autre nom de fichier.</value></data>
   <data name="NoticeSessionDamaged" xml:space="preserve"><value>La session enregistrée n'a pas pu être lue. Elle a été conservée sans être écrasée : {0}</value></data>
+  <data name="NoticeReloadFailed" xml:space="preserve"><value>{0} a changé sur le disque mais n'a pas pu être relu. Le texte affiché est l'ancienne version.</value></data>
+  <data name="PromptOverwriteChanged" xml:space="preserve"><value>Un autre programme a modifié {0} après son ouverture. L'écraser supprimera ces modifications.</value></data>
+  <data name="ButtonOverwrite" xml:space="preserve"><value>Écraser</value></data>
+  <data name="ButtonSaveAs" xml:space="preserve"><value>Enregistrer sous...</value></data>
+  <data name="ButtonCancel" xml:space="preserve"><value>Annuler</value></data>
 </root>

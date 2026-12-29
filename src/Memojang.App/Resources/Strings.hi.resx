@@ -153,4 +153,9 @@
   <data name="NoticeCaptureNotApplied" xml:space="preserve"><value>कैप्चर से बाहर रखना लागू नहीं हुआ है। यह विंडो स्क्रीनशॉट, रिकॉर्डिंग और स्क्रीन शेयरिंग में दिख सकती है।</value></data>
   <data name="NoticeUndecodedBytes" xml:space="preserve"><value>{0} के कुछ हिस्से टेक्स्ट के रूप में नहीं पढ़े जा सके और � के रूप में दिखाए गए हैं। मूल फ़ाइल की सुरक्षा के लिए सहेजते समय दूसरा फ़ाइल नाम पूछा जाएगा।</value></data>
   <data name="NoticeSessionDamaged" xml:space="preserve"><value>सहेजा गया सत्र पढ़ा नहीं जा सका। उसे बदले बिना सुरक्षित रखा गया है: {0}</value></data>
+  <data name="NoticeReloadFailed" xml:space="preserve"><value>{0} डिस्क पर बदल गई है, लेकिन दोबारा पढ़ी नहीं जा सकी। यहाँ पुराना संस्करण दिख रहा है।</value></data>
+  <data name="PromptOverwriteChanged" xml:space="preserve"><value>आपके खोलने के बाद किसी दूसरे प्रोग्राम ने {0} को बदल दिया है। ओवरराइट करने पर वे बदलाव मिट जाएँगे।</value></data>
+  <data name="ButtonOverwrite" xml:space="preserve"><value>ओवरराइट करें</value></data>
+  <data name="ButtonSaveAs" xml:space="preserve"><value>इस रूप में सहेजें...</value></data>
+  <data name="ButtonCancel" xml:space="preserve"><value>रद्द करें</value></data>
 </root>

@@ -51,4 +51,8 @@ public sealed record FileStamp(DateTime LastWriteTimeUtc, long Length)
 
         return hasUnsavedChanges ? ExternalChangeAction.AskReload : ExternalChangeAction.ReloadSilently;
     }
+
+    // Asked right before writing. An unknown stamp counts as changed: a file appeared where none was known.
+    public static bool NeedsOverwriteConfirmation(FileStamp? known, FileStamp? current) =>
+        current is not null && known != current;
 }

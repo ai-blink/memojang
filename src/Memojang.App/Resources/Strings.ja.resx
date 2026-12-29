@@ -153,4 +153,9 @@
   <data name="NoticeCaptureNotApplied" xml:space="preserve"><value>キャプチャ除外は適用されていません。このウィンドウはスクリーンショット、録画、画面共有に表示される可能性があります。</value></data>
   <data name="NoticeUndecodedBytes" xml:space="preserve"><value>{0} にはテキストとして読み取れない部分があり、� と表示しています。元のファイルを守るため、保存時に別のファイル名を指定します。</value></data>
   <data name="NoticeSessionDamaged" xml:space="preserve"><value>保存されたセッションを読み取れませんでした。上書きせずに残してあります: {0}</value></data>
+  <data name="NoticeReloadFailed" xml:space="preserve"><value>{0} はディスク上で変更されましたが、再読み込みできませんでした。表示中の内容は変更前のものです。</value></data>
+  <data name="PromptOverwriteChanged" xml:space="preserve"><value>{0} は開いた後に別のプログラムによって変更されました。上書きするとその変更は失われます。</value></data>
+  <data name="ButtonOverwrite" xml:space="preserve"><value>上書き</value></data>
+  <data name="ButtonSaveAs" xml:space="preserve"><value>名前を付けて保存...</value></data>
+  <data name="ButtonCancel" xml:space="preserve"><value>キャンセル</value></data>
 </root>

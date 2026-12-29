@@ -142,7 +142,7 @@ public partial class MainWindow
             tab.FilePath is not null && Path.GetFullPath(tab.FilePath).Equals(Path.GetFullPath(filePath), StringComparison.OrdinalIgnoreCase));
         if (existing is not null)
         {
-            ActivateDocumentTab(existing);
+            SelectDocumentTab(existing);
             return false;
         }
 

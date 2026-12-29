@@ -153,4 +153,9 @@
   <data name="NoticeCaptureNotApplied" xml:space="preserve"><value>لم يُطبَّق الاستبعاد من الالتقاط. قد تظهر هذه النافذة في لقطات الشاشة والتسجيلات ومشاركة الشاشة.</value></data>
   <data name="NoticeUndecodedBytes" xml:space="preserve"><value>تعذرت قراءة أجزاء من {0} كنص وتظهر على شكل �. لحماية الملف الأصلي، سيُطلب اسم ملف آخر عند الحفظ.</value></data>
   <data name="NoticeSessionDamaged" xml:space="preserve"><value>تعذرت قراءة الجلسة المحفوظة. تم الاحتفاظ بها دون الكتابة فوقها: {0}</value></data>
+  <data name="NoticeReloadFailed" xml:space="preserve"><value>تغيّر {0} على القرص لكن تعذرت قراءته مجددًا. النص المعروض هنا هو الإصدار الأقدم.</value></data>
+  <data name="PromptOverwriteChanged" xml:space="preserve"><value>غيّر برنامج آخر {0} بعد فتحه. الكتابة فوقه ستزيل تلك التغييرات.</value></data>
+  <data name="ButtonOverwrite" xml:space="preserve"><value>الكتابة فوقه</value></data>
+  <data name="ButtonSaveAs" xml:space="preserve"><value>حفظ باسم...</value></data>
+  <data name="ButtonCancel" xml:space="preserve"><value>إلغاء</value></data>
 </root>

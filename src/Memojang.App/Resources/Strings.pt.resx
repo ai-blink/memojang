@@ -153,4 +153,9 @@
   <data name="NoticeCaptureNotApplied" xml:space="preserve"><value>A exclusão de captura não está aplicada. Esta janela pode aparecer em capturas, gravações e no compartilhamento de tela.</value></data>
   <data name="NoticeUndecodedBytes" xml:space="preserve"><value>Partes de {0} não puderam ser lidas como texto e aparecem como �. Para proteger o original, ao salvar será pedido outro nome de arquivo.</value></data>
   <data name="NoticeSessionDamaged" xml:space="preserve"><value>Não foi possível ler a sessão salva. Ela foi mantida, sem ser substituída: {0}</value></data>
+  <data name="NoticeReloadFailed" xml:space="preserve"><value>{0} mudou no disco, mas não pôde ser lido novamente. O texto exibido é a versão anterior.</value></data>
+  <data name="PromptOverwriteChanged" xml:space="preserve"><value>Outro programa alterou {0} depois que você o abriu. Substituí-lo apagará essas alterações.</value></data>
+  <data name="ButtonOverwrite" xml:space="preserve"><value>Substituir</value></data>
+  <data name="ButtonSaveAs" xml:space="preserve"><value>Salvar como...</value></data>
+  <data name="ButtonCancel" xml:space="preserve"><value>Cancelar</value></data>
 </root>

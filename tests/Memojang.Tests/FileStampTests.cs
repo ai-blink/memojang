@@ -26,6 +26,15 @@ public class FileStampTests
     }
 
     [Fact]
+    public void NeedsOverwriteConfirmation_OnlyWhenDiskHoldsSomethingUnseen()
+    {
+        Assert.False(FileStamp.NeedsOverwriteConfirmation(Original, Original with { }));
+        Assert.True(FileStamp.NeedsOverwriteConfirmation(Original, Changed));
+        Assert.True(FileStamp.NeedsOverwriteConfirmation(null, Changed));
+        Assert.False(FileStamp.NeedsOverwriteConfirmation(Original, null));
+    }
+
+    [Fact]
     public void Decide_DeletedFile_ReportsMissing()
     {
         Assert.Equal(ExternalChangeAction.ReportMissing, FileStamp.Decide(Original, null, hasUnsavedChanges: false));

@@ -25,9 +25,10 @@ public partial class MainWindow
         try
         {
             AppDiagnostics.Log($"OpenDocument sync start path={filePath}");
+            FileStamp? stamp = FileStamp.Read(filePath);
             DecodedText decoded = TextFileCodec.Read(filePath);
             _currentFilePath = filePath;
-            _fileStamp = FileStamp.Read(filePath);
+            _fileStamp = stamp;
             _hasUndecodedBytes = decoded.HasUndecodedBytes;
             SetEditorText(decoded.Text, hasUnsavedChanges: false, decoded.Encoding);
             WarnAboutUndecodedBytes();
@@ -160,6 +161,21 @@ public partial class MainWindow
 
     private bool SaveDocument(bool saveAs, DocumentMode? forcedMode = null)
     {
+        // Closing a dialog re-activates the window; a reload in the middle of a save would swap the text being saved.
+        bool wasChecking = _isCheckingExternalChange;
+        _isCheckingExternalChange = true;
+        try
+        {
+            return SaveDocumentCore(saveAs, forcedMode);
+        }
+        finally
+        {
+            _isCheckingExternalChange = wasChecking;
+        }
+    }
+
+    private bool SaveDocumentCore(bool saveAs, DocumentMode? forcedMode)
+    {
         string? targetPath = _currentFilePath;
         DocumentMode saveMode = forcedMode ?? _documentMode;
 
@@ -208,6 +224,18 @@ public partial class MainWindow
             }
 
             saveEncoding = TextFileEncoding.Utf8;
+        }
+
+        if (IsSamePath(targetPath, _currentFilePath)
+            && FileStamp.NeedsOverwriteConfirmation(_fileStamp, FileStamp.Read(targetPath)))
+        {
+            switch (AskOverwriteChanged(targetPath))
+            {
+                case OverwriteChoice.SaveAs:
+                    return SaveDocumentCore(saveAs: true, forcedMode);
+                case OverwriteChoice.Cancel:
+                    return false;
+            }
         }
 
         try

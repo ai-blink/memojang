@@ -153,4 +153,9 @@
   <data name="NoticeCaptureNotApplied" xml:space="preserve"><value>Исключение из захвата не применено. Это окно может быть видно на снимках экрана, в записях и при демонстрации экрана.</value></data>
   <data name="NoticeUndecodedBytes" xml:space="preserve"><value>Часть файла {0} не удалось прочитать как текст, она показана как �. Чтобы сохранить оригинал, при сохранении потребуется другое имя файла.</value></data>
   <data name="NoticeSessionDamaged" xml:space="preserve"><value>Не удалось прочитать сохранённый сеанс. Файл сохранён и не перезаписан: {0}</value></data>
+  <data name="NoticeReloadFailed" xml:space="preserve"><value>Файл {0} изменён на диске, но прочитать его снова не удалось. Здесь показана прежняя версия.</value></data>
+  <data name="PromptOverwriteChanged" xml:space="preserve"><value>Другая программа изменила {0} после открытия. При перезаписи эти изменения будут потеряны.</value></data>
+  <data name="ButtonOverwrite" xml:space="preserve"><value>Перезаписать</value></data>
+  <data name="ButtonSaveAs" xml:space="preserve"><value>Сохранить как...</value></data>
+  <data name="ButtonCancel" xml:space="preserve"><value>Отмена</value></data>
 </root>

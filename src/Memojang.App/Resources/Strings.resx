@@ -153,4 +153,9 @@
   <data name="NoticeCaptureNotApplied" xml:space="preserve"><value>Capture exclusion is not applied. This window can appear in screenshots, recordings, and screen sharing.</value></data>
   <data name="NoticeUndecodedBytes" xml:space="preserve"><value>Parts of {0} could not be read as text and are shown as �. To protect the original, saving asks for a different file name.</value></data>
   <data name="NoticeSessionDamaged" xml:space="preserve"><value>The saved session could not be read. It was kept, not overwritten: {0}</value></data>
+  <data name="NoticeReloadFailed" xml:space="preserve"><value>{0} changed on disk but could not be read again. The text shown here is the older version.</value></data>
+  <data name="PromptOverwriteChanged" xml:space="preserve"><value>Another program changed {0} after you opened it. Overwriting it removes those changes.</value></data>
+  <data name="ButtonOverwrite" xml:space="preserve"><value>Overwrite</value></data>
+  <data name="ButtonSaveAs" xml:space="preserve"><value>Save as...</value></data>
+  <data name="ButtonCancel" xml:space="preserve"><value>Cancel</value></data>
 </root>

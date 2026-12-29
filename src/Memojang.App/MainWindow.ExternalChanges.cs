@@ -33,10 +33,6 @@ public partial class MainWindow
         _isCheckingExternalChange = true;
         try
         {
-            // Remember what we have seen so the same disk change is handled once.
-            _fileStamp = current;
-            PersistActiveDocumentState();
-
             switch (action)
             {
                 case ExternalChangeAction.ReloadSilently:
@@ -53,10 +49,17 @@ public partial class MainWindow
                     {
                         ReloadActiveDocumentFromDisk();
                     }
+                    else
+                    {
+                        // Declined: do not ask again about this same change.
+                        _fileStamp = current;
+                        PersistActiveDocumentState();
+                    }
 
                     break;
                 case ExternalChangeAction.ReportMissing:
                     // Keep the text and mark it unsaved so closing still offers to save it somewhere.
+                    _fileStamp = null;
                     _hasUnsavedChanges = true;
                     PersistActiveDocumentState();
                     UpdateTitle();
@@ -82,16 +85,21 @@ public partial class MainWindow
         try
         {
             int caretIndex = EditorTextBox.CaretIndex;
+            FileStamp? stamp = FileStamp.Read(path);
             DecodedText decoded = TextFileCodec.Read(path);
-            _fileStamp = FileStamp.Read(path);
+            _fileStamp = stamp;
             _hasUndecodedBytes = decoded.HasUndecodedBytes;
             SetEditorText(decoded.Text, hasUnsavedChanges: false, decoded.Encoding, keepUndo: true);
             EditorTextBox.CaretIndex = Math.Min(caretIndex, EditorTextBox.Text.Length);
+            HideNotice($"reload:{path}");
+            WarnAboutUndecodedBytes();
             AppDiagnostics.Log($"External change reloaded path={path} encoding={decoded.Encoding.DisplayName}");
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
+            // The old stamp stays, so the next activation tries again and a save still asks before overwriting.
             AppDiagnostics.Log($"External change reload failure path={path} {ex}");
+            ShowNotice($"reload:{path}", UiText.Format("NoticeReloadFailed", Path.GetFileName(path)));
         }
     }
 }
