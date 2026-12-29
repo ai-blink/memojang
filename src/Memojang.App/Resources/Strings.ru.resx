@@ -65,7 +65,7 @@
   <data name="MessageSaveFileFailed" xml:space="preserve"><value>Не удалось сохранить файл: {0}</value></data>
   <data name="MessageSaveMarkdownBeforeImages" xml:space="preserve"><value>Сохраните этот документ в формате Markdown, прежде чем прикреплять изображения.</value></data>
   <data name="PrivacyStatusExcluded" xml:space="preserve"><value>Захват исключён</value></data>
-  <data name="PrivacyDetailExcluded" xml:space="preserve"><value>Windows сообщает, что это окно исключено из большинства снимков экрана и записи экрана. Не охватывается: открытые меню, диалоговые окна, камеры телефонов, другие устройства и программы, работающие от вашего имени.</value></data>
+  <data name="PrivacyDetailExcluded" xml:space="preserve"><value>Windows сообщает, что это окно исключено из большинства снимков экрана и записи экрана. Не охватывается: некоторые диалоговые окна самой Windows, например открытия и сохранения, камеры телефонов, другие устройства и программы, работающие от вашего имени.</value></data>
   <data name="PrivacyDetailLimited" xml:space="preserve"><value>Доступен только более старый режим Windows: на снимках это окно отображается как чёрный прямоугольник, а не пропускается.</value></data>
   <data name="PrivacyErrorNotSupported" xml:space="preserve"><value>Не поддерживается для этого окна или видеодрайвера.</value></data>
   <data name="PrivacyStatusExclusionUnavailable" xml:space="preserve"><value>Исключение из захвата недоступно</value></data>
@@ -161,4 +161,5 @@
   <data name="TabPrevious" xml:space="preserve"><value>Предыдущая вкладка</value></data>
   <data name="TabNext" xml:space="preserve"><value>Следующая вкладка</value></data>
   <data name="TabList" xml:space="preserve"><value>Все вкладки</value></data>
+  <data name="NoticeCapturePopupVisible" xml:space="preserve"><value>Не удалось исключить меню или небольшое окно из захвата. Пока оно открыто, оно может попасть на снимки и записи.</value></data>
 </root>

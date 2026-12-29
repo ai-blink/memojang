@@ -65,7 +65,7 @@
   <data name="MessageSaveFileFailed" xml:space="preserve"><value>फ़ाइल सहेजी नहीं जा सकी: {0}</value></data>
   <data name="MessageSaveMarkdownBeforeImages" xml:space="preserve"><value>चित्र संलग्न करने से पहले इस दस्तावेज़ को Markdown के रूप में सहेजें।</value></data>
   <data name="PrivacyStatusExcluded" xml:space="preserve"><value>कैप्चर से बाहर</value></data>
-  <data name="PrivacyDetailExcluded" xml:space="preserve"><value>Windows बताता है कि यह विंडो अधिकतर स्क्रीनशॉट और स्क्रीन रिकॉर्डिंग से बाहर रखी गई है। इसमें शामिल नहीं: खुले मेनू, डायलॉग, फ़ोन कैमरे, अन्य डिवाइस, और आपके अधिकार से चल रहे प्रोग्राम।</value></data>
+  <data name="PrivacyDetailExcluded" xml:space="preserve"><value>Windows बताता है कि यह विंडो अधिकतर स्क्रीनशॉट और स्क्रीन रिकॉर्डिंग से बाहर रखी गई है। इसमें शामिल नहीं: खोलें और सहेजें जैसे Windows के कुछ अपने डायलॉग, फ़ोन कैमरे, अन्य डिवाइस, और आपके अधिकार से चल रहे प्रोग्राम।</value></data>
   <data name="PrivacyDetailLimited" xml:space="preserve"><value>केवल पुराना Windows मोड उपलब्ध है: कैप्चर में यह विंडो हटाने के बजाय एक काले बॉक्स के रूप में दिखती है।</value></data>
   <data name="PrivacyErrorNotSupported" xml:space="preserve"><value>इस विंडो या डिस्प्ले ड्राइवर के लिए समर्थित नहीं है।</value></data>
   <data name="PrivacyStatusExclusionUnavailable" xml:space="preserve"><value>कैप्चर से बाहर रखना उपलब्ध नहीं</value></data>
@@ -161,4 +161,5 @@
   <data name="TabPrevious" xml:space="preserve"><value>पिछला टैब</value></data>
   <data name="TabNext" xml:space="preserve"><value>अगला टैब</value></data>
   <data name="TabList" xml:space="preserve"><value>सभी टैब</value></data>
+  <data name="NoticeCapturePopupVisible" xml:space="preserve"><value>किसी मेनू या छोटी विंडो पर कैप्चर से बाहर रखना लागू नहीं हो सका। खुले रहने तक वह कैप्चर में दिख सकती है।</value></data>
 </root>

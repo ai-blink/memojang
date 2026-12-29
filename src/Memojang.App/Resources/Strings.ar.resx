@@ -65,7 +65,7 @@
   <data name="MessageSaveFileFailed" xml:space="preserve"><value>تعذّر حفظ الملف: {0}</value></data>
   <data name="MessageSaveMarkdownBeforeImages" xml:space="preserve"><value>احفظ هذا المستند بصيغة Markdown قبل إرفاق الصور.</value></data>
   <data name="PrivacyStatusExcluded" xml:space="preserve"><value>الالتقاط مستثنى</value></data>
-  <data name="PrivacyDetailExcluded" xml:space="preserve"><value>يُشير Windows إلى أن هذه النافذة مستثناة من معظم لقطات الشاشة وتسجيل الشاشة. غير مشمول: القوائم المفتوحة، مربعات الحوار، كاميرات الهاتف، الأجهزة الأخرى، والبرامج التي تعمل بصلاحياتك.</value></data>
+  <data name="PrivacyDetailExcluded" xml:space="preserve"><value>يُشير Windows إلى أن هذه النافذة مستثناة من معظم لقطات الشاشة وتسجيل الشاشة. غير مشمول: بعض مربعات حوار Windows نفسه مثل الفتح والحفظ، كاميرات الهاتف، الأجهزة الأخرى، والبرامج التي تعمل بصلاحياتك.</value></data>
   <data name="PrivacyDetailLimited" xml:space="preserve"><value>يتوفر فقط الوضع القديم في Windows: تُظهر لقطات الالتقاط هذه النافذة كمربع أسود بدلاً من استثنائها.</value></data>
   <data name="PrivacyErrorNotSupported" xml:space="preserve"><value>غير مدعوم لهذه النافذة أو برنامج تشغيل العرض.</value></data>
   <data name="PrivacyStatusExclusionUnavailable" xml:space="preserve"><value>استثناء الالتقاط غير متاح</value></data>
@@ -161,4 +161,5 @@
   <data name="TabPrevious" xml:space="preserve"><value>علامة التبويب السابقة</value></data>
   <data name="TabNext" xml:space="preserve"><value>علامة التبويب التالية</value></data>
   <data name="TabList" xml:space="preserve"><value>كل علامات التبويب</value></data>
+  <data name="NoticeCapturePopupVisible" xml:space="preserve"><value>تعذّر تطبيق الاستثناء من الالتقاط على قائمة أو نافذة صغيرة. قد تظهر في اللقطات أثناء فتحها.</value></data>
 </root>

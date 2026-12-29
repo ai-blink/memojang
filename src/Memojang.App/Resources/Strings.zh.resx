@@ -65,7 +65,7 @@
   <data name="MessageSaveFileFailed" xml:space="preserve"><value>无法保存文件: {0}</value></data>
   <data name="MessageSaveMarkdownBeforeImages" xml:space="preserve"><value>请先将此文档另存为 Markdown，然后再附加图片。</value></data>
   <data name="PrivacyStatusExcluded" xml:space="preserve"><value>已从捕获中排除</value></data>
-  <data name="PrivacyDetailExcluded" xml:space="preserve"><value>Windows 报告此窗口已从大多数屏幕截图和屏幕录制中排除。以下情况不受影响：打开的菜单和对话框、手机拍摄、其他设备，以及以你身份运行的程序。</value></data>
+  <data name="PrivacyDetailExcluded" xml:space="preserve"><value>Windows 报告此窗口已从大多数屏幕截图和屏幕录制中排除。以下情况不受影响：“打开”“保存”等部分 Windows 自带对话框、手机拍摄、其他设备，以及以你身份运行的程序。</value></data>
   <data name="PrivacyDetailLimited" xml:space="preserve"><value>仅可使用较旧的 Windows 模式：捕获时会将此窗口显示为黑框，而不是将其省略。</value></data>
   <data name="PrivacyErrorNotSupported" xml:space="preserve"><value>此窗口或显示驱动程序不支持此功能。</value></data>
   <data name="PrivacyStatusExclusionUnavailable" xml:space="preserve"><value>捕获排除不可用</value></data>
@@ -161,4 +161,5 @@
   <data name="TabPrevious" xml:space="preserve"><value>上一个标签页</value></data>
   <data name="TabNext" xml:space="preserve"><value>下一个标签页</value></data>
   <data name="TabList" xml:space="preserve"><value>所有标签页</value></data>
+  <data name="NoticeCapturePopupVisible" xml:space="preserve"><value>无法对某个菜单或小窗口应用捕获排除。它打开时可能会出现在截图或录屏中。</value></data>
 </root>

@@ -33,6 +33,7 @@ public partial class MainWindow : Window
     {
         _settingsStore = settingsStore;
         _sessionStore = sessionStore;
+        _popupCaptureExclusion = new PopupCaptureExclusion(WarnAboutVisiblePopup);
         AskOverwriteChanged = ShowOverwriteChangedDialog;
         IsDialogOpen = () => ModalState.IsBlocked(new WindowInteropHelper(this).Handle);
         InitializeComponent();
@@ -47,6 +48,7 @@ public partial class MainWindow : Window
         SourceInitialized += MainWindow_SourceInitialized;
         StateChanged += MainWindow_StateChanged;
         Activated += MainWindow_Activated;
+        Closed += (_, _) => _popupCaptureExclusion.Dispose();
         UpdateStatus(EditorStatus.Initial);
         UpdateTitle();
         EditorTextBox.Focus();

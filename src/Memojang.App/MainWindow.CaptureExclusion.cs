@@ -9,6 +9,9 @@ namespace Memojang.App;
 public partial class MainWindow
 {
     private const string CaptureNoticeKey = "capture";
+    private const string PopupCaptureNoticeKey = "capture-popup";
+
+    private readonly PopupCaptureExclusion _popupCaptureExclusion;
 
     private void CaptureExclusionMenuItem_Click(object sender, RoutedEventArgs e)
     {
@@ -33,7 +36,17 @@ public partial class MainWindow
         PrivacyStatusText.Text = result.StatusText;
         PrivacyStatusText.ToolTip = result.DetailText;
         ShowCaptureExclusionResult(result);
+
+        HideNotice(PopupCaptureNoticeKey);
+        if (helper.Handle != IntPtr.Zero)
+        {
+            _popupCaptureExclusion.SetEnabled(_captureExclusionRequested);
+        }
     }
+
+    // Deferred: this is called while Windows is in the middle of showing the other window.
+    private void WarnAboutVisiblePopup() =>
+        Dispatcher.BeginInvoke(() => ShowNotice(PopupCaptureNoticeKey, UiText.Get("NoticeCapturePopupVisible")));
 
     internal void ShowCaptureExclusionResult(CaptureExclusionResult result)
     {

@@ -65,7 +65,7 @@
   <data name="MessageSaveFileFailed" xml:space="preserve"><value>No se pudo guardar el archivo: {0}</value></data>
   <data name="MessageSaveMarkdownBeforeImages" xml:space="preserve"><value>Guarde este documento como Markdown antes de adjuntar imágenes.</value></data>
   <data name="PrivacyStatusExcluded" xml:space="preserve"><value>Captura excluida</value></data>
-  <data name="PrivacyDetailExcluded" xml:space="preserve"><value>Windows indica que esta ventana está excluida de la mayoría de las capturas de pantalla y grabaciones de pantalla. No cubre: menús abiertos, cuadros de diálogo, cámaras de teléfono, otros dispositivos ni programas que se ejecutan con su cuenta.</value></data>
+  <data name="PrivacyDetailExcluded" xml:space="preserve"><value>Windows indica que esta ventana está excluida de la mayoría de las capturas de pantalla y grabaciones de pantalla. No cubre: algunos cuadros de diálogo propios de Windows, como Abrir y Guardar, cámaras de teléfono, otros dispositivos ni programas que se ejecutan con su cuenta.</value></data>
   <data name="PrivacyDetailLimited" xml:space="preserve"><value>Solo está disponible el modo anterior de Windows: las capturas muestran esta ventana como un recuadro negro en lugar de omitirla.</value></data>
   <data name="PrivacyErrorNotSupported" xml:space="preserve"><value>No es compatible con esta ventana o controlador de pantalla.</value></data>
   <data name="PrivacyStatusExclusionUnavailable" xml:space="preserve"><value>Exclusión de captura no disponible</value></data>
@@ -161,4 +161,5 @@
   <data name="TabPrevious" xml:space="preserve"><value>Pestaña anterior</value></data>
   <data name="TabNext" xml:space="preserve"><value>Pestaña siguiente</value></data>
   <data name="TabList" xml:space="preserve"><value>Todas las pestañas</value></data>
+  <data name="NoticeCapturePopupVisible" xml:space="preserve"><value>No se pudo aplicar la exclusión de captura a un menú o ventana pequeña. Puede aparecer en las capturas mientras esté abierto.</value></data>
 </root>

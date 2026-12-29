@@ -65,7 +65,7 @@
   <data name="MessageSaveFileFailed" xml:space="preserve"><value>ファイルを保存できませんでした: {0}</value></data>
   <data name="MessageSaveMarkdownBeforeImages" xml:space="preserve"><value>画像を添付する前に、この文書を Markdown として保存してください。</value></data>
   <data name="PrivacyStatusExcluded" xml:space="preserve"><value>キャプチャから除外中</value></data>
-  <data name="PrivacyDetailExcluded" xml:space="preserve"><value>Windows によると、このウィンドウはほとんどのスクリーンショットや画面録画から除外されています。次は対象外です: 開いているメニューやダイアログ、携帯電話のカメラ、他のデバイス、同じユーザー権限で動作するプログラム。</value></data>
+  <data name="PrivacyDetailExcluded" xml:space="preserve"><value>Windows によると、このウィンドウはほとんどのスクリーンショットや画面録画から除外されています。次は対象外です: 「開く」「保存」など Windows 標準のダイアログの一部、携帯電話のカメラ、他のデバイス、同じユーザー権限で動作するプログラム。</value></data>
   <data name="PrivacyDetailLimited" xml:space="preserve"><value>古い Windows の方式のみ使用できます。キャプチャではこのウィンドウが除外されず、黒い箱として表示されます。</value></data>
   <data name="PrivacyErrorNotSupported" xml:space="preserve"><value>このウィンドウまたはディスプレイドライバーではサポートされていません。</value></data>
   <data name="PrivacyStatusExclusionUnavailable" xml:space="preserve"><value>キャプチャ除外は使用できません</value></data>
@@ -161,4 +161,5 @@
   <data name="TabPrevious" xml:space="preserve"><value>前のタブ</value></data>
   <data name="TabNext" xml:space="preserve"><value>次のタブ</value></data>
   <data name="TabList" xml:space="preserve"><value>すべてのタブ</value></data>
+  <data name="NoticeCapturePopupVisible" xml:space="preserve"><value>メニューまたは小さなウィンドウにキャプチャ除外を適用できませんでした。開いている間はキャプチャに写る可能性があります。</value></data>
 </root>

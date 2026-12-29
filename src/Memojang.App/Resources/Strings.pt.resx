@@ -65,7 +65,7 @@
   <data name="MessageSaveFileFailed" xml:space="preserve"><value>Não foi possível salvar o arquivo: {0}</value></data>
   <data name="MessageSaveMarkdownBeforeImages" xml:space="preserve"><value>Salve este documento como Markdown antes de anexar imagens.</value></data>
   <data name="PrivacyStatusExcluded" xml:space="preserve"><value>Captura excluída</value></data>
-  <data name="PrivacyDetailExcluded" xml:space="preserve"><value>O Windows informa que esta janela está excluída da maioria das capturas de tela e gravações de tela. Não abrange: menus abertos, caixas de diálogo, câmeras de celular, outros dispositivos e programas em execução com sua conta.</value></data>
+  <data name="PrivacyDetailExcluded" xml:space="preserve"><value>O Windows informa que esta janela está excluída da maioria das capturas de tela e gravações de tela. Não abrange: algumas caixas de diálogo do próprio Windows, como Abrir e Salvar, câmeras de celular, outros dispositivos e programas em execução com sua conta.</value></data>
   <data name="PrivacyDetailLimited" xml:space="preserve"><value>Somente o modo mais antigo do Windows está disponível: as capturas mostram esta janela como uma caixa preta em vez de omiti-la.</value></data>
   <data name="PrivacyErrorNotSupported" xml:space="preserve"><value>Não é compatível com esta janela ou driver de exibição.</value></data>
   <data name="PrivacyStatusExclusionUnavailable" xml:space="preserve"><value>Exclusão de captura indisponível</value></data>
@@ -161,4 +161,5 @@
   <data name="TabPrevious" xml:space="preserve"><value>Guia anterior</value></data>
   <data name="TabNext" xml:space="preserve"><value>Próxima guia</value></data>
   <data name="TabList" xml:space="preserve"><value>Todas as guias</value></data>
+  <data name="NoticeCapturePopupVisible" xml:space="preserve"><value>Não foi possível aplicar a exclusão de captura a um menu ou janela pequena. Ele pode aparecer nas capturas enquanto estiver aberto.</value></data>
 </root>

@@ -65,7 +65,7 @@
   <data name="MessageSaveFileFailed" xml:space="preserve"><value>ফাইলটি সংরক্ষণ করা যায়নি: {0}</value></data>
   <data name="MessageSaveMarkdownBeforeImages" xml:space="preserve"><value>ছবি সংযুক্ত করার আগে এই ডকুমেন্টটি Markdown হিসেবে সংরক্ষণ করুন।</value></data>
   <data name="PrivacyStatusExcluded" xml:space="preserve"><value>ক্যাপচার বাদ দেওয়া হয়েছে</value></data>
-  <data name="PrivacyDetailExcluded" xml:space="preserve"><value>Windows জানাচ্ছে যে এই উইন্ডোটি বেশিরভাগ স্ক্রিনশট এবং স্ক্রিন রেকর্ডিং থেকে বাদ রাখা হয়েছে। এর আওতায় নেই: খোলা মেনু, ডায়ালগ, ফোন ক্যামেরা, অন্য ডিভাইস, এবং আপনার অনুমতিতে চলা প্রোগ্রাম।</value></data>
+  <data name="PrivacyDetailExcluded" xml:space="preserve"><value>Windows জানাচ্ছে যে এই উইন্ডোটি বেশিরভাগ স্ক্রিনশট এবং স্ক্রিন রেকর্ডিং থেকে বাদ রাখা হয়েছে। এর আওতায় নেই: খুলুন ও সংরক্ষণের মতো Windows-এর নিজস্ব কিছু ডায়ালগ, ফোন ক্যামেরা, অন্য ডিভাইস, এবং আপনার অনুমতিতে চলা প্রোগ্রাম।</value></data>
   <data name="PrivacyDetailLimited" xml:space="preserve"><value>শুধুমাত্র পুরোনো Windows মোড উপলব্ধ: ক্যাপচারে এই উইন্ডোটি বাদ দেওয়ার পরিবর্তে একটি কালো বক্স হিসেবে দেখা যায়।</value></data>
   <data name="PrivacyErrorNotSupported" xml:space="preserve"><value>এই উইন্ডো বা ডিসপ্লে ড্রাইভারের জন্য সমর্থিত নয়।</value></data>
   <data name="PrivacyStatusExclusionUnavailable" xml:space="preserve"><value>ক্যাপচার বাদ দেওয়া অনুপলব্ধ</value></data>
@@ -161,4 +161,5 @@
   <data name="TabPrevious" xml:space="preserve"><value>আগের ট্যাব</value></data>
   <data name="TabNext" xml:space="preserve"><value>পরের ট্যাব</value></data>
   <data name="TabList" xml:space="preserve"><value>সব ট্যাব</value></data>
+  <data name="NoticeCapturePopupVisible" xml:space="preserve"><value>একটি মেনু বা ছোট উইন্ডোতে ক্যাপচার থেকে বাদ দেওয়া প্রয়োগ করা যায়নি। খোলা থাকা অবস্থায় এটি ক্যাপচারে দেখা যেতে পারে।</value></data>
 </root>

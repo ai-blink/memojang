@@ -65,7 +65,7 @@
   <data name="MessageSaveFileFailed" xml:space="preserve"><value>Impossible d'enregistrer le fichier : {0}</value></data>
   <data name="MessageSaveMarkdownBeforeImages" xml:space="preserve"><value>Enregistrez ce document en Markdown avant de joindre des images.</value></data>
   <data name="PrivacyStatusExcluded" xml:space="preserve"><value>Capture exclue</value></data>
-  <data name="PrivacyDetailExcluded" xml:space="preserve"><value>Windows indique que cette fenêtre est exclue de la plupart des captures d'écran et des enregistrements d'écran. Non couverts : menus ouverts, boîtes de dialogue, appareils photo de téléphone, autres appareils et programmes exécutés sous votre compte.</value></data>
+  <data name="PrivacyDetailExcluded" xml:space="preserve"><value>Windows indique que cette fenêtre est exclue de la plupart des captures d'écran et des enregistrements d'écran. Non couverts : certaines boîtes de dialogue de Windows, comme Ouvrir et Enregistrer, appareils photo de téléphone, autres appareils et programmes exécutés sous votre compte.</value></data>
   <data name="PrivacyDetailLimited" xml:space="preserve"><value>Seul l'ancien mode Windows est disponible : les captures affichent cette fenêtre comme un rectangle noir au lieu de l'omettre.</value></data>
   <data name="PrivacyErrorNotSupported" xml:space="preserve"><value>Non prise en charge pour cette fenêtre ou ce pilote d'affichage.</value></data>
   <data name="PrivacyStatusExclusionUnavailable" xml:space="preserve"><value>Exclusion de capture indisponible</value></data>
@@ -161,4 +161,5 @@
   <data name="TabPrevious" xml:space="preserve"><value>Onglet précédent</value></data>
   <data name="TabNext" xml:space="preserve"><value>Onglet suivant</value></data>
   <data name="TabList" xml:space="preserve"><value>Tous les onglets</value></data>
+  <data name="NoticeCapturePopupVisible" xml:space="preserve"><value>L'exclusion de capture n'a pas pu être appliquée à un menu ou à une petite fenêtre. Il peut apparaître dans les captures tant qu'il est ouvert.</value></data>
 </root>

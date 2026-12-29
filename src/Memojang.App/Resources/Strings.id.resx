@@ -65,7 +65,7 @@
   <data name="MessageSaveFileFailed" xml:space="preserve"><value>Tidak dapat menyimpan file: {0}</value></data>
   <data name="MessageSaveMarkdownBeforeImages" xml:space="preserve"><value>Simpan dokumen ini sebagai Markdown sebelum melampirkan gambar.</value></data>
   <data name="PrivacyStatusExcluded" xml:space="preserve"><value>Dikecualikan dari tangkapan layar</value></data>
-  <data name="PrivacyDetailExcluded" xml:space="preserve"><value>Windows melaporkan jendela ini dikecualikan dari sebagian besar tangkapan layar dan rekaman layar. Tidak tercakup: menu dan dialog yang terbuka, kamera ponsel, perangkat lain, serta program yang berjalan sebagai pengguna yang sama.</value></data>
+  <data name="PrivacyDetailExcluded" xml:space="preserve"><value>Windows melaporkan jendela ini dikecualikan dari sebagian besar tangkapan layar dan rekaman layar. Tidak tercakup: sebagian dialog bawaan Windows seperti Buka dan Simpan, kamera ponsel, perangkat lain, serta program yang berjalan sebagai pengguna yang sama.</value></data>
   <data name="PrivacyDetailLimited" xml:space="preserve"><value>Hanya mode Windows yang lebih lama yang tersedia: tangkapan layar menampilkan jendela ini sebagai kotak hitam, bukan menghilangkannya.</value></data>
   <data name="PrivacyErrorNotSupported" xml:space="preserve"><value>Tidak didukung untuk jendela atau driver tampilan ini.</value></data>
   <data name="PrivacyStatusExclusionUnavailable" xml:space="preserve"><value>Pengecualian tangkapan tidak tersedia</value></data>
@@ -161,4 +161,5 @@
   <data name="TabPrevious" xml:space="preserve"><value>Tab sebelumnya</value></data>
   <data name="TabNext" xml:space="preserve"><value>Tab berikutnya</value></data>
   <data name="TabList" xml:space="preserve"><value>Semua tab</value></data>
+  <data name="NoticeCapturePopupVisible" xml:space="preserve"><value>Pengecualian tangkapan tidak dapat diterapkan pada sebuah menu atau jendela kecil. Itu dapat terlihat dalam tangkapan selama terbuka.</value></data>
 </root>
