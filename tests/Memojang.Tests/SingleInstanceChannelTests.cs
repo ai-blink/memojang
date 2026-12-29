@@ -1,5 +1,7 @@
 namespace Memojang.Tests;
 
+using System.Security.AccessControl;
+using System.Security.Principal;
 using Memojang.App.Shell;
 
 public class SingleInstanceChannelTests
@@ -13,6 +15,20 @@ public class SingleInstanceChannelTests
 
         Assert.True(primary.IsPrimary);
         Assert.False(secondary.IsPrimary);
+    }
+
+    [Fact]
+    public void MutexOwnedByAnotherPrivilegeLevel_MeansSecondaryNotCrash()
+    {
+        string name = $"memojang-test-{Guid.NewGuid():N}";
+        var security = new MutexSecurity();
+        security.AddAccessRule(new MutexAccessRule(
+            WindowsIdentity.GetCurrent().User!, MutexRights.Modify | MutexRights.Synchronize, AccessControlType.Deny));
+        using Mutex foreign = MutexAcl.Create(initiallyOwned: false, $@"Local\{name}", out _, security);
+
+        using var channel = new SingleInstanceChannel(name);
+
+        Assert.False(channel.IsPrimary);
     }
 
     [Fact]

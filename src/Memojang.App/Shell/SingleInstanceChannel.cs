@@ -13,15 +13,23 @@ public sealed class SingleInstanceChannel : IDisposable
 {
     private const int AllowAnyProcess = -1;
 
-    private readonly Mutex _mutex;
+    private readonly Mutex? _mutex;
     private readonly string _pipeName;
     private readonly CancellationTokenSource _listenCancellation = new();
 
     public SingleInstanceChannel(string name)
     {
         _pipeName = name;
-        _mutex = new Mutex(initiallyOwned: true, $@"Local\{name}", out bool createdNew);
-        IsPrimary = createdNew;
+        try
+        {
+            _mutex = new Mutex(initiallyOwned: true, $@"Local\{name}", out bool createdNew);
+            IsPrimary = createdNew;
+        }
+        catch (UnauthorizedAccessException ex)
+        {
+            // It exists but belongs to a window running as administrator, so this one is a second window.
+            AppDiagnostics.Log($"SingleInstance mutex denied name={name} {ex.Message}");
+        }
     }
 
     public bool IsPrimary { get; }
@@ -107,7 +115,7 @@ public sealed class SingleInstanceChannel : IDisposable
         {
             try
             {
-                _mutex.ReleaseMutex();
+                _mutex?.ReleaseMutex();
             }
             catch (ApplicationException)
             {
@@ -115,7 +123,7 @@ public sealed class SingleInstanceChannel : IDisposable
             }
         }
 
-        _mutex.Dispose();
+        _mutex?.Dispose();
     }
 
     [DllImport("user32.dll")]
