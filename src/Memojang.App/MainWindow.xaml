@@ -389,25 +389,30 @@
                 Background="{DynamicResource AppControlBrush}"
                 BorderBrush="{DynamicResource AppBorderBrush}"
                 BorderThickness="0,0,0,1"
-                Padding="8"
+                Padding="8,4"
                 Visibility="Collapsed">
-            <DockPanel LastChildFill="False">
-                <TextBlock x:Name="FindLabelText" Foreground="{DynamicResource AppTextBrush}" Text="Find"
-                           VerticalAlignment="Center" Margin="0,0,8,0" />
-                <TextBox x:Name="FindTextBox" Width="240" KeyDown="FindTextBox_KeyDown" />
-                <Button x:Name="FindPreviousButton" Content="Previous" Margin="8,0,0,0" MinWidth="84" Click="FindPreviousButton_Click" />
-                <Button x:Name="FindNextButton" Content="Next" Margin="8,0,0,0" MinWidth="72" Click="FindNextButton_Click" />
-                <TextBlock x:Name="ReplaceLabelText" Foreground="{DynamicResource AppTextBrush}" Text="Replace"
-                           VerticalAlignment="Center" Margin="12,0,8,0" />
-                <TextBox x:Name="ReplaceTextBox" Width="220" KeyDown="FindTextBox_KeyDown" />
-                <Button x:Name="ReplaceButton" Content="Replace" Margin="8,0,0,0" MinWidth="72" Click="ReplaceButton_Click" />
-                <Button x:Name="ReplaceAllButton" Content="All" Margin="8,0,0,0" MinWidth="64" Click="ReplaceAllButton_Click" />
-                <Button x:Name="CloseFindButton" Content="Close" Margin="8,0,0,0" MinWidth="72" Click="CloseFindButton_Click" />
+            <!-- Wraps by group, so a narrow window gets a second row instead of losing the right end. -->
+            <WrapPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,4,12,4">
+                    <TextBlock x:Name="FindLabelText" Foreground="{DynamicResource AppTextBrush}" Text="Find"
+                               VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <TextBox x:Name="FindTextBox" Width="240" KeyDown="FindTextBox_KeyDown" />
+                    <Button x:Name="FindPreviousButton" Content="Previous" Margin="8,0,0,0" MinWidth="84" Click="FindPreviousButton_Click" />
+                    <Button x:Name="FindNextButton" Content="Next" Margin="8,0,0,0" MinWidth="72" Click="FindNextButton_Click" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,4,12,4">
+                    <TextBlock x:Name="ReplaceLabelText" Foreground="{DynamicResource AppTextBrush}" Text="Replace"
+                               VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <TextBox x:Name="ReplaceTextBox" Width="220" KeyDown="FindTextBox_KeyDown" />
+                    <Button x:Name="ReplaceButton" Content="Replace" Margin="8,0,0,0" MinWidth="72" Click="ReplaceButton_Click" />
+                    <Button x:Name="ReplaceAllButton" Content="All" Margin="8,0,0,0" MinWidth="64" Click="ReplaceAllButton_Click" />
+                    <Button x:Name="CloseFindButton" Content="Close" Margin="8,0,0,0" MinWidth="72" Click="CloseFindButton_Click" />
+                </StackPanel>
                 <TextBlock x:Name="FindStatusText"
                            Foreground="{DynamicResource AppMutedTextBrush}"
                            VerticalAlignment="Center"
-                           Margin="12,0,0,0" />
-            </DockPanel>
+                           Margin="0,4" />
+            </WrapPanel>
         </Border>
 
         <StackPanel x:Name="NoticePanel" DockPanel.Dock="Top" />
