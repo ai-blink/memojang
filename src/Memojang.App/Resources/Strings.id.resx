@@ -152,4 +152,5 @@
   <data name="SettingsOpenDataFolder" xml:space="preserve"><value>Buka folder pengaturan</value></data>
   <data name="NoticeCaptureNotApplied" xml:space="preserve"><value>Pengecualian tangkapan tidak diterapkan. Jendela ini dapat muncul di tangkapan layar, rekaman, dan berbagi layar.</value></data>
   <data name="NoticeUndecodedBytes" xml:space="preserve"><value>Sebagian isi {0} tidak dapat dibaca sebagai teks dan ditampilkan sebagai �. Untuk melindungi file asli, penyimpanan akan meminta nama file lain.</value></data>
+  <data name="NoticeSessionDamaged" xml:space="preserve"><value>Sesi tersimpan tidak dapat dibaca. File tetap disimpan dan tidak ditimpa: {0}</value></data>
 </root>

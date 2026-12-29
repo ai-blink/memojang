@@ -38,8 +38,11 @@ public partial class App : Application
         AppCultureService.ApplySystemCulture();
         AppThemeService.Apply(this, AppTheme.System);
 
-        var mainWindow = new MainWindow();
+        MainWindow mainWindow = _instanceChannel.IsPrimary
+            ? new MainWindow()
+            : new MainWindow(new AppSettingsStore(), SessionStore.CreateSecondary());
         MainWindow = mainWindow;
+        SessionEnding += (_, _) => mainWindow.SaveSessionBeforeWindowsEnds();
         mainWindow.Show();
         mainWindow.Activate();
         AppDiagnostics.Log("MainWindow shown");
@@ -68,6 +71,14 @@ public partial class App : Application
     private static void App_DispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
         AppDiagnostics.Log($"DispatcherUnhandledException {e.Exception}");
+        try
+        {
+            (Current?.MainWindow as MainWindow)?.SaveSessionAfterCrash();
+        }
+        catch (Exception ex)
+        {
+            AppDiagnostics.Log($"Crash save failure {ex}");
+        }
     }
 
     private static void CurrentDomain_UnhandledException(object sender, UnhandledExceptionEventArgs e)

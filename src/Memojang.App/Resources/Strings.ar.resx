@@ -152,4 +152,5 @@
   <data name="SettingsOpenDataFolder" xml:space="preserve"><value>فتح مجلد الإعدادات</value></data>
   <data name="NoticeCaptureNotApplied" xml:space="preserve"><value>لم يُطبَّق الاستبعاد من الالتقاط. قد تظهر هذه النافذة في لقطات الشاشة والتسجيلات ومشاركة الشاشة.</value></data>
   <data name="NoticeUndecodedBytes" xml:space="preserve"><value>تعذرت قراءة أجزاء من {0} كنص وتظهر على شكل �. لحماية الملف الأصلي، سيُطلب اسم ملف آخر عند الحفظ.</value></data>
+  <data name="NoticeSessionDamaged" xml:space="preserve"><value>تعذرت قراءة الجلسة المحفوظة. تم الاحتفاظ بها دون الكتابة فوقها: {0}</value></data>
 </root>

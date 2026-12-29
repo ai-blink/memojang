@@ -152,4 +152,5 @@
   <data name="SettingsOpenDataFolder" xml:space="preserve"><value>Open settings folder</value></data>
   <data name="NoticeCaptureNotApplied" xml:space="preserve"><value>Capture exclusion is not applied. This window can appear in screenshots, recordings, and screen sharing.</value></data>
   <data name="NoticeUndecodedBytes" xml:space="preserve"><value>Parts of {0} could not be read as text and are shown as �. To protect the original, saving asks for a different file name.</value></data>
+  <data name="NoticeSessionDamaged" xml:space="preserve"><value>The saved session could not be read. It was kept, not overwritten: {0}</value></data>
 </root>

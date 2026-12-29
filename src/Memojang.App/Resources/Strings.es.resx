@@ -152,4 +152,5 @@
   <data name="SettingsOpenDataFolder" xml:space="preserve"><value>Abrir carpeta de configuración</value></data>
   <data name="NoticeCaptureNotApplied" xml:space="preserve"><value>La exclusión de captura no está aplicada. Esta ventana puede aparecer en capturas, grabaciones y pantallas compartidas.</value></data>
   <data name="NoticeUndecodedBytes" xml:space="preserve"><value>Algunas partes de {0} no se pudieron leer como texto y se muestran como �. Para proteger el original, al guardar se pedirá otro nombre de archivo.</value></data>
+  <data name="NoticeSessionDamaged" xml:space="preserve"><value>No se pudo leer la sesión guardada. Se conservó sin sobrescribirla: {0}</value></data>
 </root>

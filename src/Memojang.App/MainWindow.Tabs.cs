@@ -109,6 +109,7 @@ public partial class MainWindow
         }
 
         _documentTabs.Remove(tab);
+        ScheduleSessionBackup();
         if (_documentTabs.Count == 0)
         {
             _activeDocumentTab = null;
@@ -177,6 +178,7 @@ public partial class MainWindow
         _activeDocumentTab.LineEndingName = _lineEndingName;
         _activeDocumentTab.Mode = _documentMode;
         PersistActiveDocumentSelection();
+        ScheduleSessionBackup();
     }
 
     private void PersistActiveDocumentSelection()

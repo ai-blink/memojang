@@ -11,29 +11,52 @@ public partial class MainWindow
 
     private bool TryRestoreSession()
     {
-        SessionSnapshot? snapshot = _sessionRestoreEnabled ? _sessionStore.Load() : null;
-        if (snapshot is null)
+        if (!_sessionStore.IsPrimary)
         {
             return false;
         }
 
-        foreach (SessionTab saved in snapshot.Tabs)
+        // With restore turned off a normal close clears the file, so finding one means the last run ended abnormally:
+        // bring back only the text that was never saved.
+        SessionSnapshot? snapshot = _sessionStore.Load();
+        ReportUnreadableSession(_sessionStore);
+        AddRestoredTabs(snapshot, unsavedOnly: !_sessionRestoreEnabled);
+
+        IReadOnlyList<SessionStore> abandoned = _sessionStore.FindAbandonedSecondaries();
+        foreach (SessionStore store in abandoned)
         {
-            if (CreateRestoredTab(saved) is DocumentTabState tab)
+            AddRestoredTabs(store.Load(), unsavedOnly: true);
+            ReportUnreadableSession(store);
+        }
+
+        if (_documentTabs.Count > 0)
+        {
+            _untitledDocumentCount = _documentTabs.Count + 1;
+            ActivateDocumentTab(_documentTabs[Math.Clamp(snapshot?.ActiveIndex ?? 0, 0, _documentTabs.Count - 1)]);
+            AppDiagnostics.Log($"Session restored tabs={_documentTabs.Count}");
+        }
+
+        // Their text must be in our own file before the originals go away.
+        if (abandoned.Count > 0 && TrySaveSession())
+        {
+            foreach (SessionStore store in abandoned)
+            {
+                store.Clear();
+            }
+        }
+
+        return _documentTabs.Count > 0;
+    }
+
+    private void AddRestoredTabs(SessionSnapshot? snapshot, bool unsavedOnly)
+    {
+        foreach (SessionTab saved in snapshot?.Tabs ?? [])
+        {
+            if ((!unsavedOnly || saved.UnsavedText is not null) && CreateRestoredTab(saved) is DocumentTabState tab)
             {
                 _documentTabs.Add(tab);
             }
         }
-
-        if (_documentTabs.Count == 0)
-        {
-            return false;
-        }
-
-        _untitledDocumentCount = _documentTabs.Count + 1;
-        ActivateDocumentTab(_documentTabs[Math.Clamp(snapshot.ActiveIndex, 0, _documentTabs.Count - 1)]);
-        AppDiagnostics.Log($"Session restored tabs={_documentTabs.Count}");
-        return true;
     }
 
     private static DocumentTabState? CreateRestoredTab(SessionTab saved)
@@ -41,6 +64,10 @@ public partial class MainWindow
         string text;
         TextFileEncoding encoding = TextFileEncoding.FromKey(saved.EncodingKey);
         bool isDirty = saved.UnsavedText is not null;
+        bool hasUndecodedBytes = saved.HasUndecodedBytes;
+
+        // Unsaved text was based on the file as it was then, so keep that stamp: a file changed since must be noticed.
+        FileStamp? fileStamp = isDirty ? saved.FileStamp : FileStamp.Read(saved.FilePath);
 
         if (saved.UnsavedText is not null)
         {
@@ -51,7 +78,7 @@ public partial class MainWindow
             try
             {
                 DecodedText decoded = TextFileCodec.Read(saved.FilePath);
-                (text, encoding) = (decoded.Text, decoded.Encoding);
+                (text, encoding, hasUndecodedBytes) = (decoded.Text, decoded.Encoding, decoded.HasUndecodedBytes);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
@@ -74,13 +101,19 @@ public partial class MainWindow
             LineEndingName = isDirty ? saved.LineEnding : LineEnding.Detect(text),
             Mode = Enum.TryParse(saved.Mode, out DocumentMode mode) ? mode : DocumentMode.PlainText,
             CaretIndex = Math.Clamp(saved.CaretIndex, 0, text.Length),
-            FileStamp = FileStamp.Read(saved.FilePath)
+            HasUndecodedBytes = hasUndecodedBytes,
+            FileStamp = fileStamp
         };
     }
 
     private bool TrySaveSession()
     {
         PersistActiveDocumentState();
+        return _sessionStore.Save(CreateSessionSnapshot());
+    }
+
+    private SessionSnapshot CreateSessionSnapshot()
+    {
         List<SessionTab> tabs = _documentTabs
             .Where(tab => tab.FilePath is not null || tab.Text.Length > 0)
             .Select(tab => new SessionTab(
@@ -90,13 +123,15 @@ public partial class MainWindow
                 tab.HasUnsavedChanges ? tab.Text : null,
                 tab.FileEncoding.Key,
                 tab.LineEndingName,
-                tab.CaretIndex))
+                tab.CaretIndex,
+                tab.FileStamp,
+                tab.HasUndecodedBytes))
             .ToList();
 
         int activeIndex = _activeDocumentTab is null ? 0 : Math.Max(0, tabs.FindIndex(tab =>
             tab.UntitledName == _activeDocumentTab.UntitledName && tab.FilePath == _activeDocumentTab.FilePath));
 
-        return _sessionStore.Save(new SessionSnapshot { Tabs = tabs, ActiveIndex = activeIndex });
+        return new SessionSnapshot { Tabs = tabs, ActiveIndex = activeIndex };
     }
 
     // Opening never overwrites another document: switch to the file's tab if it is already open, reuse a blank

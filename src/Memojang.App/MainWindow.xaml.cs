@@ -7,7 +7,6 @@ using Microsoft.Win32;
 using Memojang.App.Localization;
 using Memojang.App.Shell;
 using Memojang.App.Theme;
-using CancelEventArgs = System.ComponentModel.CancelEventArgs;
 using MenuItem = System.Windows.Controls.MenuItem;
 
 namespace Memojang.App;
@@ -247,28 +246,6 @@ public partial class MainWindow : Window
             _ => ThemeSystemMenuItem
         };
         selectedItem.IsChecked = true;
-    }
-
-    private void MainWindow_Closing(object? sender, CancelEventArgs e)
-    {
-        // With session restore, unsaved work goes to the session file instead of save prompts; if that write
-        // fails we fall back to prompting so nothing is lost silently.
-        if (_sessionRestoreEnabled && TrySaveSession())
-        {
-            SavePersistentSettings();
-            return;
-        }
-
-        e.Cancel = !ConfirmCloseAllTabs();
-        if (!e.Cancel)
-        {
-            if (!_sessionRestoreEnabled)
-            {
-                _sessionStore.Clear();
-            }
-
-            SavePersistentSettings();
-        }
     }
 
     private void MainWindow_PreviewKeyDown(object sender, KeyEventArgs e)

@@ -15,7 +15,7 @@ public sealed class SessionStoreTests : IDisposable
             Tabs =
             [
                 new SessionTab(@"C:\notes\a.md", "Untitled.md", "Markdown", null, "utf-8-bom", "LF", 3),
-                new SessionTab(null, "Untitled 2.txt", "PlainText", "초안\r\n내용", "utf-8", "CRLF", 2)
+                new SessionTab(null, "Untitled 2.txt", "PlainText", "초안\r\n내용", "utf-8", "CRLF", 2, new FileStamp(new DateTime(2026, 12, 29, 1, 2, 3, 456, DateTimeKind.Utc), 7), true)
             ],
             ActiveIndex = 1
         };
@@ -39,6 +39,71 @@ public sealed class SessionStoreTests : IDisposable
         Directory.CreateDirectory(_directory);
         File.WriteAllText(path, "{ not json");
         Assert.Null(store.Load());
+    }
+
+    [Theory]
+    [InlineData("{ not json")]
+    [InlineData("null")]
+    [InlineData("{\"Tabs\":null}")]
+    [InlineData("")]
+    public void Save_AfterUnreadableSession_KeepsTheOldFile(string content)
+    {
+        string path = Path.Combine(_directory, "session.json");
+        Directory.CreateDirectory(_directory);
+        File.WriteAllText(path, content);
+        var store = new SessionStore(path);
+
+        Assert.Null(store.Load());
+        Assert.True(store.Save(new SessionSnapshot()));
+
+        Assert.Equal(content, File.ReadAllText(store.KeptUnreadablePath!));
+        Assert.NotEqual(path, store.KeptUnreadablePath);
+        Assert.NotNull(store.Load());
+    }
+
+    [Fact]
+    public void Save_WhileUnreadableSessionIsLocked_RefusesInsteadOfOverwriting()
+    {
+        string path = Path.Combine(_directory, "session.json");
+        Directory.CreateDirectory(_directory);
+        File.WriteAllText(path, "precious");
+        var store = new SessionStore(path);
+        using (new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            Assert.Null(store.Load());
+            Assert.False(store.Save(new SessionSnapshot()));
+        }
+
+        store.Clear();
+        Assert.Equal("precious", File.ReadAllText(path));
+    }
+
+    [Fact]
+    public void Load_ReadsSessionsFromOlderVersions()
+    {
+        string path = Path.Combine(_directory, "session.json");
+        Directory.CreateDirectory(_directory);
+        File.WriteAllText(path, """
+            {"Tabs":[{"FilePath":"C:\\a.txt","UntitledName":"Untitled.txt","Mode":"PlainText","UnsavedText":"x","EncodingKey":"utf-8","LineEnding":"LF","CaretIndex":1}],"ActiveIndex":0}
+            """);
+
+        SessionTab tab = Assert.Single(new SessionStore(path).Load()!.Tabs);
+
+        Assert.Equal("x", tab.UnsavedText);
+        Assert.Null(tab.FileStamp);
+    }
+
+    [Fact]
+    public void SecondarySession_UsesItsOwnFileAndIsLeftAloneWhileRunning()
+    {
+        SessionStore secondary = SessionStore.CreateSecondary(_directory);
+        Assert.False(secondary.IsPrimary);
+        Assert.True(secondary.Save(new SessionSnapshot()));
+        var primary = new SessionStore(Path.Combine(_directory, "session.json"));
+
+        Assert.False(File.Exists(Path.Combine(_directory, "session.json")));
+        Assert.Empty(primary.FindAbandonedSecondaries());
+        Assert.Single(primary.FindAbandonedSecondaries(isRunning: _ => false));
     }
 
     [Fact]

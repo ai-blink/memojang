@@ -152,4 +152,5 @@
   <data name="SettingsOpenDataFolder" xml:space="preserve"><value>Открыть папку настроек</value></data>
   <data name="NoticeCaptureNotApplied" xml:space="preserve"><value>Исключение из захвата не применено. Это окно может быть видно на снимках экрана, в записях и при демонстрации экрана.</value></data>
   <data name="NoticeUndecodedBytes" xml:space="preserve"><value>Часть файла {0} не удалось прочитать как текст, она показана как �. Чтобы сохранить оригинал, при сохранении потребуется другое имя файла.</value></data>
+  <data name="NoticeSessionDamaged" xml:space="preserve"><value>Не удалось прочитать сохранённый сеанс. Файл сохранён и не перезаписан: {0}</value></data>
 </root>

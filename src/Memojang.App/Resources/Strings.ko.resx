@@ -152,4 +152,5 @@
   <data name="SettingsOpenDataFolder" xml:space="preserve"><value>설정 폴더 열기</value></data>
   <data name="NoticeCaptureNotApplied" xml:space="preserve"><value>캡처 제외가 적용되지 않았습니다. 이 창이 스크린샷·녹화·화면 공유에 보일 수 있습니다.</value></data>
   <data name="NoticeUndecodedBytes" xml:space="preserve"><value>{0} 파일에 글자로 읽지 못한 부분이 있어 �로 표시했습니다. 원본을 지키기 위해 저장할 때 다른 파일 이름을 묻습니다.</value></data>
+  <data name="NoticeSessionDamaged" xml:space="preserve"><value>보관해 둔 탭과 글을 읽지 못했습니다. 지우거나 덮어쓰지 않고 그대로 두었습니다: {0}</value></data>
 </root>

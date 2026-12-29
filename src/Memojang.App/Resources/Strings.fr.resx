@@ -152,4 +152,5 @@
   <data name="SettingsOpenDataFolder" xml:space="preserve"><value>Ouvrir le dossier des paramètres</value></data>
   <data name="NoticeCaptureNotApplied" xml:space="preserve"><value>L'exclusion de capture n'est pas appliquée. Cette fenêtre peut apparaître dans les captures, les enregistrements et le partage d'écran.</value></data>
   <data name="NoticeUndecodedBytes" xml:space="preserve"><value>Certaines parties de {0} n'ont pas pu être lues comme du texte et sont affichées par �. Pour protéger l'original, l'enregistrement demandera un autre nom de fichier.</value></data>
+  <data name="NoticeSessionDamaged" xml:space="preserve"><value>La session enregistrée n'a pas pu être lue. Elle a été conservée sans être écrasée : {0}</value></data>
 </root>
