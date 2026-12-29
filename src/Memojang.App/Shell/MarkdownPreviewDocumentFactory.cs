@@ -260,11 +260,14 @@ public static class MarkdownPreviewDocumentFactory
     private static Block CreateImagePreview(MarkdownPreviewBlock block, string? documentPath)
     {
         string source = block.ImageSource ?? string.Empty;
-        MarkdownImagePathResolution resolution = MarkdownImagePathResolver.Resolve(source, documentPath);
+        bool isRemote = false;
 
-        if (resolution.Exists && resolution.LocalPath is not null)
+        // Both a half-typed path and a damaged file can throw almost anything here; the placeholder covers them all.
+        try
         {
-            try
+            MarkdownImagePathResolution resolution = MarkdownImagePathResolver.Resolve(source, documentPath);
+            isRemote = resolution.IsRemote;
+            if (resolution.Exists && resolution.LocalPath is not null)
             {
                 var image = new Image
                 {
@@ -280,15 +283,13 @@ public static class MarkdownPreviewDocumentFactory
                     Margin = new Thickness(0, 4, 0, 12)
                 };
             }
-            catch (IOException)
-            {
-            }
-            catch (NotSupportedException)
-            {
-            }
+        }
+        catch (Exception ex)
+        {
+            AppDiagnostics.Log($"Preview image failure {ex.GetType().Name} {ex.Message}");
         }
 
-        string label = resolution.IsRemote
+        string label = isRemote
             ? UiText.Format("PreviewImageRemote", source)
             : UiText.Format("PreviewImageMissing", CreateImageLabel(block, source));
 

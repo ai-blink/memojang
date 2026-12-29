@@ -1,6 +1,7 @@
 using System.IO;
 using System.Windows;
 using System.Windows.Controls.Primitives;
+using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
@@ -468,7 +469,7 @@ public partial class MainWindow : Window
             return;
         }
 
-        var document = MarkdownPreviewDocumentFactory.Create(EditorTextBox.Text, _currentFilePath);
+        FlowDocument document = CreatePreviewOrPlainText(EditorTextBox.Text, _currentFilePath, MarkdownPreviewDocumentFactory.Create);
         if (TryFindResource("AppTextBrush") is Brush textBrush)
         {
             document.Foreground = textBrush;
@@ -477,4 +478,17 @@ public partial class MainWindow : Window
         PreviewViewer.Document = document;
     }
 
+    // The preview is only a view: whatever goes wrong in it must never take the editor and its unsaved text down.
+    internal static FlowDocument CreatePreviewOrPlainText(string text, string? documentPath, Func<string, string?, FlowDocument> create)
+    {
+        try
+        {
+            return create(text, documentPath);
+        }
+        catch (Exception ex)
+        {
+            AppDiagnostics.Log($"Preview failure {ex}");
+            return new FlowDocument(new Paragraph(new Run(text)));
+        }
+    }
 }
