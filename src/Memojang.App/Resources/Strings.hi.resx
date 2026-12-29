@@ -158,4 +158,7 @@
   <data name="ButtonOverwrite" xml:space="preserve"><value>ओवरराइट करें</value></data>
   <data name="ButtonSaveAs" xml:space="preserve"><value>इस रूप में सहेजें...</value></data>
   <data name="ButtonCancel" xml:space="preserve"><value>रद्द करें</value></data>
+  <data name="TabPrevious" xml:space="preserve"><value>पिछला टैब</value></data>
+  <data name="TabNext" xml:space="preserve"><value>अगला टैब</value></data>
+  <data name="TabList" xml:space="preserve"><value>सभी टैब</value></data>
 </root>

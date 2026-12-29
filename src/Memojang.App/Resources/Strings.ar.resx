@@ -158,4 +158,7 @@
   <data name="ButtonOverwrite" xml:space="preserve"><value>الكتابة فوقه</value></data>
   <data name="ButtonSaveAs" xml:space="preserve"><value>حفظ باسم...</value></data>
   <data name="ButtonCancel" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="TabPrevious" xml:space="preserve"><value>علامة التبويب السابقة</value></data>
+  <data name="TabNext" xml:space="preserve"><value>علامة التبويب التالية</value></data>
+  <data name="TabList" xml:space="preserve"><value>كل علامات التبويب</value></data>
 </root>

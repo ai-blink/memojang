@@ -158,4 +158,7 @@
   <data name="ButtonOverwrite" xml:space="preserve"><value>Écraser</value></data>
   <data name="ButtonSaveAs" xml:space="preserve"><value>Enregistrer sous...</value></data>
   <data name="ButtonCancel" xml:space="preserve"><value>Annuler</value></data>
+  <data name="TabPrevious" xml:space="preserve"><value>Onglet précédent</value></data>
+  <data name="TabNext" xml:space="preserve"><value>Onglet suivant</value></data>
+  <data name="TabList" xml:space="preserve"><value>Tous les onglets</value></data>
 </root>

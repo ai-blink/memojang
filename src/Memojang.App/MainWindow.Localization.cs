@@ -79,6 +79,9 @@ public partial class MainWindow
         Describe(ToolbarDarkModeButton, "ToolbarDarkMode");
         Describe(ToolbarPrivacyButton, "ToolbarPrivacy");
         Describe(SettingsButton, "SettingsTitle");
+        Describe(PreviousTabButton, "TabPrevious");
+        Describe(NextTabButton, "TabNext");
+        Describe(TabListButton, "TabList");
         Describe(NewDocumentButton, "WindowNewDocument");
         Describe(MinimizeWindowButton, "WindowMinimize");
         Describe(MaximizeRestoreButton, "WindowMaximizeRestore");

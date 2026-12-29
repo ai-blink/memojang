@@ -158,4 +158,7 @@
   <data name="ButtonOverwrite" xml:space="preserve"><value>覆盖</value></data>
   <data name="ButtonSaveAs" xml:space="preserve"><value>另存为...</value></data>
   <data name="ButtonCancel" xml:space="preserve"><value>取消</value></data>
+  <data name="TabPrevious" xml:space="preserve"><value>上一个标签页</value></data>
+  <data name="TabNext" xml:space="preserve"><value>下一个标签页</value></data>
+  <data name="TabList" xml:space="preserve"><value>所有标签页</value></data>
 </root>

@@ -158,4 +158,7 @@
   <data name="ButtonOverwrite" xml:space="preserve"><value>덮어쓰기</value></data>
   <data name="ButtonSaveAs" xml:space="preserve"><value>다른 이름으로 저장...</value></data>
   <data name="ButtonCancel" xml:space="preserve"><value>취소</value></data>
+  <data name="TabPrevious" xml:space="preserve"><value>이전 탭</value></data>
+  <data name="TabNext" xml:space="preserve"><value>다음 탭</value></data>
+  <data name="TabList" xml:space="preserve"><value>모든 탭</value></data>
 </root>

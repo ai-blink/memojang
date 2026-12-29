@@ -158,4 +158,7 @@
   <data name="ButtonOverwrite" xml:space="preserve"><value>Перезаписать</value></data>
   <data name="ButtonSaveAs" xml:space="preserve"><value>Сохранить как...</value></data>
   <data name="ButtonCancel" xml:space="preserve"><value>Отмена</value></data>
+  <data name="TabPrevious" xml:space="preserve"><value>Предыдущая вкладка</value></data>
+  <data name="TabNext" xml:space="preserve"><value>Следующая вкладка</value></data>
+  <data name="TabList" xml:space="preserve"><value>Все вкладки</value></data>
 </root>

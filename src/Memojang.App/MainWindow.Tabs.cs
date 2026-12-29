@@ -213,6 +213,8 @@ public partial class MainWindow
         {
             TabStripPanel.Children.Add(CreateTabElement(tab));
         }
+
+        UpdateTabNavigation();
     }
 
     private FrameworkElement CreateTabElement(DocumentTabState tab)

@@ -158,4 +158,7 @@
   <data name="ButtonOverwrite" xml:space="preserve"><value>Sobrescribir</value></data>
   <data name="ButtonSaveAs" xml:space="preserve"><value>Guardar como...</value></data>
   <data name="ButtonCancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="TabPrevious" xml:space="preserve"><value>Pestaña anterior</value></data>
+  <data name="TabNext" xml:space="preserve"><value>Pestaña siguiente</value></data>
+  <data name="TabList" xml:space="preserve"><value>Todas las pestañas</value></data>
 </root>

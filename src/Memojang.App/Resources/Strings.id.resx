@@ -158,4 +158,7 @@
   <data name="ButtonOverwrite" xml:space="preserve"><value>Timpa</value></data>
   <data name="ButtonSaveAs" xml:space="preserve"><value>Simpan sebagai...</value></data>
   <data name="ButtonCancel" xml:space="preserve"><value>Batal</value></data>
+  <data name="TabPrevious" xml:space="preserve"><value>Tab sebelumnya</value></data>
+  <data name="TabNext" xml:space="preserve"><value>Tab berikutnya</value></data>
+  <data name="TabList" xml:space="preserve"><value>Semua tab</value></data>
 </root>

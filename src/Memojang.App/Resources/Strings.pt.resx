@@ -158,4 +158,7 @@
   <data name="ButtonOverwrite" xml:space="preserve"><value>Substituir</value></data>
   <data name="ButtonSaveAs" xml:space="preserve"><value>Salvar como...</value></data>
   <data name="ButtonCancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="TabPrevious" xml:space="preserve"><value>Guia anterior</value></data>
+  <data name="TabNext" xml:space="preserve"><value>Próxima guia</value></data>
+  <data name="TabList" xml:space="preserve"><value>Todas as guias</value></data>
 </root>

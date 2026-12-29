@@ -151,7 +151,7 @@
                 BorderThickness="0">
             <Grid>
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="40" />
+                    <RowDefinition Height="44" />
                     <RowDefinition Height="32" />
                     <RowDefinition Height="38" />
                 </Grid.RowDefinitions>
@@ -164,16 +164,32 @@
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
-                    <ScrollViewer Grid.Column="0" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled"
+                    <ScrollViewer x:Name="TabStripScrollViewer" Grid.Column="0" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled"
+                                  SizeChanged="TabStripScrollViewer_SizeChanged"
                                   shell:WindowChrome.IsHitTestVisibleInChrome="True">
-                        <StackPanel x:Name="TabStripPanel" Orientation="Horizontal" Margin="8,6,0,0" />
+                        <StackPanel x:Name="TabStripPanel" Orientation="Horizontal" Margin="8,10,0,0" />
                     </ScrollViewer>
-                    <Button Grid.Column="1"
-                            x:Name="NewDocumentButton"
-                            Content="+"
-                            Style="{StaticResource TopBarButtonStyle}"
-                            Margin="12,4,0,0"
-                            Click="NewTabMenuItem_Click" />
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                        <StackPanel x:Name="TabNavigationPanel" Orientation="Horizontal" Margin="8,0,0,0" Visibility="Collapsed">
+                            <Button x:Name="PreviousTabButton"
+                                    Content="‹"
+                                    Style="{StaticResource TopBarButtonStyle}"
+                                    Click="PreviousTabButton_Click" />
+                            <Button x:Name="NextTabButton"
+                                    Content="›"
+                                    Style="{StaticResource TopBarButtonStyle}"
+                                    Click="NextTabButton_Click" />
+                            <Button x:Name="TabListButton"
+                                    Content="▾"
+                                    Style="{StaticResource TopBarButtonStyle}"
+                                    Click="TabListButton_Click" />
+                        </StackPanel>
+                        <Button x:Name="NewDocumentButton"
+                                Content="+"
+                                Style="{StaticResource TopBarButtonStyle}"
+                                Margin="12,4,0,0"
+                                Click="NewTabMenuItem_Click" />
+                    </StackPanel>
                     <StackPanel Grid.Column="2"
                                 Orientation="Horizontal"
                                 HorizontalAlignment="Right">
