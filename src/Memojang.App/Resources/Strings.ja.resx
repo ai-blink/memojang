@@ -151,4 +151,5 @@
   <data name="SettingsVersion" xml:space="preserve"><value>バージョン {0}</value></data>
   <data name="SettingsOpenDataFolder" xml:space="preserve"><value>設定フォルダーを開く</value></data>
   <data name="NoticeCaptureNotApplied" xml:space="preserve"><value>キャプチャ除外は適用されていません。このウィンドウはスクリーンショット、録画、画面共有に表示される可能性があります。</value></data>
+  <data name="NoticeUndecodedBytes" xml:space="preserve"><value>{0} にはテキストとして読み取れない部分があり、� と表示しています。元のファイルを守るため、保存時に別のファイル名を指定します。</value></data>
 </root>

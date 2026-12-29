@@ -19,6 +19,7 @@ public partial class MainWindow : Window
     private bool _captureExclusionRequested;
     private string? _currentFilePath;
     private TextFileEncoding _fileEncoding = TextFileEncoding.Utf8;
+    private bool _hasUndecodedBytes;
     private string _lineEndingName = LineEnding.Crlf;
 
     public MainWindow()

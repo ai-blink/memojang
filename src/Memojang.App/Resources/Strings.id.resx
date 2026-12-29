@@ -151,4 +151,5 @@
   <data name="SettingsVersion" xml:space="preserve"><value>Versi {0}</value></data>
   <data name="SettingsOpenDataFolder" xml:space="preserve"><value>Buka folder pengaturan</value></data>
   <data name="NoticeCaptureNotApplied" xml:space="preserve"><value>Pengecualian tangkapan tidak diterapkan. Jendela ini dapat muncul di tangkapan layar, rekaman, dan berbagi layar.</value></data>
+  <data name="NoticeUndecodedBytes" xml:space="preserve"><value>Sebagian isi {0} tidak dapat dibaca sebagai teks dan ditampilkan sebagai �. Untuk melindungi file asli, penyimpanan akan meminta nama file lain.</value></data>
 </root>

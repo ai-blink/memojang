@@ -151,4 +151,5 @@
   <data name="SettingsVersion" xml:space="preserve"><value>版本 {0}</value></data>
   <data name="SettingsOpenDataFolder" xml:space="preserve"><value>打开设置文件夹</value></data>
   <data name="NoticeCaptureNotApplied" xml:space="preserve"><value>未能应用捕获排除。此窗口可能会出现在截图、录屏和屏幕共享中。</value></data>
+  <data name="NoticeUndecodedBytes" xml:space="preserve"><value>{0} 中有无法读取为文本的内容，显示为 �。为保护原文件，保存时需要使用其他文件名。</value></data>
 </root>

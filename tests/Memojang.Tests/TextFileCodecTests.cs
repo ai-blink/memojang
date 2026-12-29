@@ -74,4 +74,47 @@ public class TextFileCodecTests
         Assert.Equal(string.Empty, decoded.Text);
         Assert.Equal(TextFileEncoding.Utf8, decoded.Encoding);
     }
+
+    [Fact]
+    public void Decode_OneBrokenByte_IsMarkedInsteadOfBecomingQuestionMarks()
+    {
+        byte[] bytes = [.. TextFileEncoding.Ansi(KoreanAnsiCodePage).Encoding.GetBytes("한글 a?"), 0xC9, 0x20, .. "끝"u8];
+
+        DecodedText decoded = TextFileCodec.Decode(bytes, KoreanAnsiCodePage);
+
+        Assert.True(decoded.HasUndecodedBytes);
+        Assert.Contains('\uFFFD', decoded.Text);
+        Assert.StartsWith("한글 a?", decoded.Text);
+    }
+
+    [Fact]
+    public void Decode_BrokenUnicodeWithBom_IsMarked()
+    {
+        Assert.True(TextFileCodec.Decode([0xEF, 0xBB, 0xBF, (byte)'a', 0xFF], KoreanAnsiCodePage).HasUndecodedBytes);
+        Assert.True(TextFileCodec.Decode([0xFF, 0xFE, (byte)'a', 0, 0x41], KoreanAnsiCodePage).HasUndecodedBytes);
+    }
+
+    [Theory]
+    [InlineData(949)]
+    [InlineData(932)]
+    [InlineData(936)]
+    [InlineData(950)]
+    [InlineData(1252)]
+    [InlineData(1256)]
+    public void Decode_EveryCharacterOfACodePage_IsNotReportedAsBroken(int codePage)
+    {
+        Encoding encoding = TextFileEncoding.Ansi(codePage).Encoding;
+        var text = new StringBuilder("\u00FF");
+        for (char c = ' '; c < '\uD800'; c++)
+        {
+            if (TextFileCodec.CanEncodeLosslessly(c.ToString(), TextFileEncoding.Ansi(codePage)))
+            {
+                text.Append(c);
+            }
+        }
+
+        byte[] bytes = encoding.GetBytes(text.ToString(1, text.Length - 1));
+
+        Assert.False(TextFileCodec.Decode(bytes, codePage).HasUndecodedBytes);
+    }
 }

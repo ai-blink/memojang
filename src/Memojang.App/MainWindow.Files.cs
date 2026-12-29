@@ -8,6 +8,8 @@ namespace Memojang.App;
 
 public partial class MainWindow
 {
+    private const string UndecodedNoticeKey = "undecoded";
+
     internal bool OpenDocument(string? filePath)
     {
         if (string.IsNullOrWhiteSpace(filePath))
@@ -26,7 +28,9 @@ public partial class MainWindow
             DecodedText decoded = TextFileCodec.Read(filePath);
             _currentFilePath = filePath;
             _fileStamp = FileStamp.Read(filePath);
+            _hasUndecodedBytes = decoded.HasUndecodedBytes;
             SetEditorText(decoded.Text, hasUnsavedChanges: false, decoded.Encoding);
+            WarnAboutUndecodedBytes();
             AddRecentFile(filePath);
             AppDiagnostics.Log($"OpenDocument sync success path={filePath} length={decoded.Text.Length} encoding={decoded.Encoding.DisplayName}");
             return true;
@@ -63,7 +67,9 @@ public partial class MainWindow
             DecodedText decoded = await TextFileCodec.ReadAsync(filePath);
             _currentFilePath = filePath;
             _fileStamp = FileStamp.Read(filePath);
+            _hasUndecodedBytes = decoded.HasUndecodedBytes;
             SetEditorText(decoded.Text, hasUnsavedChanges: false, decoded.Encoding);
+            WarnAboutUndecodedBytes();
             AddRecentFile(filePath);
             Activate();
             AppDiagnostics.Log($"OpenDocument async success path={filePath} length={decoded.Text.Length} encoding={decoded.Encoding.DisplayName}");
@@ -157,7 +163,12 @@ public partial class MainWindow
         string? targetPath = _currentFilePath;
         DocumentMode saveMode = forcedMode ?? _documentMode;
 
-        if (saveAs || string.IsNullOrWhiteSpace(targetPath))
+        if (_hasUndecodedBytes)
+        {
+            WarnAboutUndecodedBytes();
+        }
+
+        if (saveAs || _hasUndecodedBytes || string.IsNullOrWhiteSpace(targetPath))
         {
             var dialog = new SaveFileDialog
             {
@@ -165,7 +176,7 @@ public partial class MainWindow
                 DefaultExt = DocumentModeDetector.GetDefaultExtension(saveMode),
                 Filter = UiText.Get("DialogTextDocumentFilter"),
                 FilterIndex = DocumentModeDetector.GetSaveDialogFilterIndex(saveMode),
-                FileName = CreateDefaultSaveFileName(targetPath, saveMode),
+                FileName = CreateDefaultSaveFileName(targetPath, saveMode, asCopy: _hasUndecodedBytes),
                 Title = UiText.Get("DialogSaveTitle")
             };
 
@@ -175,6 +186,10 @@ public partial class MainWindow
             }
 
             targetPath = dialog.FileName;
+            if (_hasUndecodedBytes && IsSamePath(targetPath, _currentFilePath))
+            {
+                return false;
+            }
         }
 
         TextFileEncoding saveEncoding = _fileEncoding;
@@ -215,6 +230,12 @@ public partial class MainWindow
         _currentFilePath = targetPath;
         _hasUnsavedChanges = false;
         _fileEncoding = saveEncoding;
+        if (_hasUndecodedBytes)
+        {
+            _hasUndecodedBytes = false;
+            HideNotice(UndecodedNoticeKey);
+        }
+
         _fileStamp = FileStamp.Read(targetPath);
         _lineEndingName = LineEnding.Detect(EditorTextBox.Text);
         UpdateDocumentModeFromPath();
@@ -225,11 +246,28 @@ public partial class MainWindow
         return true;
     }
 
-    private static string CreateDefaultSaveFileName(string? targetPath, DocumentMode saveMode)
+    // The unreadable bytes exist only in the original file, so it is never overwritten with this text.
+    private void WarnAboutUndecodedBytes()
+    {
+        if (_hasUndecodedBytes)
+        {
+            ShowNotice(UndecodedNoticeKey, UiText.Format("NoticeUndecodedBytes", Path.GetFileName(_currentFilePath) ?? string.Empty));
+        }
+    }
+
+    private static bool IsSamePath(string left, string? right) =>
+        right is not null && Path.GetFullPath(left).Equals(Path.GetFullPath(right), StringComparison.OrdinalIgnoreCase);
+
+    internal static string CreateDefaultSaveFileName(string? targetPath, DocumentMode saveMode, bool asCopy = false)
     {
         if (!string.IsNullOrWhiteSpace(targetPath))
         {
             string fileName = Path.GetFileName(targetPath);
+            if (asCopy)
+            {
+                fileName = $"{Path.GetFileNameWithoutExtension(fileName)}-copy{Path.GetExtension(fileName)}";
+            }
+
             return saveMode == DocumentMode.Markdown
                 ? Path.ChangeExtension(fileName, ".md")
                 : fileName;

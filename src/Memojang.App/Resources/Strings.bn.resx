@@ -151,4 +151,5 @@
   <data name="SettingsVersion" xml:space="preserve"><value>সংস্করণ {0}</value></data>
   <data name="SettingsOpenDataFolder" xml:space="preserve"><value>সেটিংস ফোল্ডার খুলুন</value></data>
   <data name="NoticeCaptureNotApplied" xml:space="preserve"><value>ক্যাপচার থেকে বাদ দেওয়া প্রয়োগ হয়নি। এই উইন্ডোটি স্ক্রিনশট, রেকর্ডিং ও স্ক্রিন শেয়ারিংয়ে দেখা যেতে পারে।</value></data>
+  <data name="NoticeUndecodedBytes" xml:space="preserve"><value>{0} ফাইলের কিছু অংশ টেক্সট হিসেবে পড়া যায়নি এবং � হিসেবে দেখানো হয়েছে। মূল ফাইল রক্ষা করতে সংরক্ষণের সময় অন্য ফাইলের নাম চাওয়া হবে।</value></data>
 </root>

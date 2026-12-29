@@ -37,7 +37,8 @@ public sealed record TextFileEncoding(string DisplayName, Encoding Encoding, boo
     }
 }
 
-public sealed record DecodedText(string Text, TextFileEncoding Encoding);
+// HasUndecodedBytes: some bytes had no character and are shown as U+FFFD, so saving this text cannot give them back.
+public sealed record DecodedText(string Text, TextFileEncoding Encoding, bool HasUndecodedBytes = false);
 
 // Reads without trusting the platform default (UTF-8 on .NET) so legacy ANSI files such as CP949 are not
 // silently decoded as U+FFFD and then overwritten. Detection order: BOM -> strict UTF-8 -> system ANSI code page.
@@ -54,17 +55,17 @@ public static class TextFileCodec
     {
         if (StartsWith(bytes, 0xEF, 0xBB, 0xBF))
         {
-            return new(Encoding.UTF8.GetString(bytes, 3, bytes.Length - 3), TextFileEncoding.Utf8Bom);
+            return DecodeBody(bytes, 3, TextFileEncoding.Utf8Bom);
         }
 
         if (StartsWith(bytes, 0xFF, 0xFE))
         {
-            return new(Encoding.Unicode.GetString(bytes, 2, bytes.Length - 2), TextFileEncoding.Utf16Le);
+            return DecodeBody(bytes, 2, TextFileEncoding.Utf16Le);
         }
 
         if (StartsWith(bytes, 0xFE, 0xFF))
         {
-            return new(Encoding.BigEndianUnicode.GetString(bytes, 2, bytes.Length - 2), TextFileEncoding.Utf16Be);
+            return DecodeBody(bytes, 2, TextFileEncoding.Utf16Be);
         }
 
         try
@@ -73,9 +74,38 @@ public static class TextFileCodec
         }
         catch (DecoderFallbackException)
         {
-            TextFileEncoding ansi = TextFileEncoding.Ansi(fallbackAnsiCodePage);
-            return new(ansi.Encoding.GetString(bytes), ansi);
+            return DecodeBody(bytes, 0, TextFileEncoding.Ansi(fallbackAnsiCodePage));
         }
+    }
+
+    // Code pages quietly turn unreadable bytes into '?', which would then be saved as real question marks. Bytes that
+    // neither decode strictly nor survive a round trip are made visible and flagged instead.
+    private static DecodedText DecodeBody(byte[] bytes, int preambleLength, TextFileEncoding encoding)
+    {
+        ReadOnlySpan<byte> body = bytes.AsSpan(preambleLength);
+        string text = encoding.Encoding.GetString(body);
+        if (body.SequenceEqual(encoding.Encoding.GetBytes(text)))
+        {
+            return new(text, encoding);
+        }
+
+        try
+        {
+            WithDecoderFallback(encoding.Encoding, DecoderFallback.ExceptionFallback).GetString(body);
+            return new(text, encoding);
+        }
+        catch (DecoderFallbackException)
+        {
+            string marked = WithDecoderFallback(encoding.Encoding, new DecoderReplacementFallback("\uFFFD")).GetString(body);
+            return new(marked, encoding, HasUndecodedBytes: true);
+        }
+    }
+
+    private static Encoding WithDecoderFallback(Encoding encoding, DecoderFallback fallback)
+    {
+        var copy = (Encoding)encoding.Clone();
+        copy.DecoderFallback = fallback;
+        return copy;
     }
 
     public static byte[] Encode(string text, TextFileEncoding encoding)

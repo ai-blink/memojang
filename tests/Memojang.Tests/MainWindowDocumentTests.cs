@@ -4,6 +4,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using Memojang.App;
+using Memojang.App.Shell;
 
 public class MainWindowDocumentTests
 {
@@ -50,6 +51,20 @@ public class MainWindowDocumentTests
         UndoEverything(window.EditorTextBox);
 
         Assert.Equal("file text", window.EditorTextBox.Text);
+        return Task.CompletedTask;
+    });
+
+    [Fact]
+    public void OpeningFileWithUnreadableBytes_WarnsAndSuggestsAnotherName() => WindowTestHost.Run(directory =>
+    {
+        MainWindow window = WindowTestHost.CreateWindow(directory);
+        string path = Path.Combine(directory, "log.txt");
+        File.WriteAllBytes(path, [0xEF, 0xBB, 0xBF, (byte)'a', 0xFF]);
+
+        Assert.True(window.OpenDocument(path));
+
+        Assert.Single(window.NoticePanel.Children);
+        Assert.Equal("log-copy.txt", MainWindow.CreateDefaultSaveFileName(path, DocumentMode.PlainText, asCopy: true));
         return Task.CompletedTask;
     });
 

@@ -151,4 +151,5 @@
   <data name="SettingsVersion" xml:space="preserve"><value>संस्करण {0}</value></data>
   <data name="SettingsOpenDataFolder" xml:space="preserve"><value>सेटिंग्स फ़ोल्डर खोलें</value></data>
   <data name="NoticeCaptureNotApplied" xml:space="preserve"><value>कैप्चर से बाहर रखना लागू नहीं हुआ है। यह विंडो स्क्रीनशॉट, रिकॉर्डिंग और स्क्रीन शेयरिंग में दिख सकती है।</value></data>
+  <data name="NoticeUndecodedBytes" xml:space="preserve"><value>{0} के कुछ हिस्से टेक्स्ट के रूप में नहीं पढ़े जा सके और � के रूप में दिखाए गए हैं। मूल फ़ाइल की सुरक्षा के लिए सहेजते समय दूसरा फ़ाइल नाम पूछा जाएगा।</value></data>
 </root>
