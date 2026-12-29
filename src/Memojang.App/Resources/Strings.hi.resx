@@ -150,4 +150,5 @@
   <data name="SettingsAboutSubtitle" xml:space="preserve"><value>Windows के लिए हल्का टेक्स्ट और Markdown संपादक।</value></data>
   <data name="SettingsVersion" xml:space="preserve"><value>संस्करण {0}</value></data>
   <data name="SettingsOpenDataFolder" xml:space="preserve"><value>सेटिंग्स फ़ोल्डर खोलें</value></data>
+  <data name="NoticeCaptureNotApplied" xml:space="preserve"><value>कैप्चर से बाहर रखना लागू नहीं हुआ है। यह विंडो स्क्रीनशॉट, रिकॉर्डिंग और स्क्रीन शेयरिंग में दिख सकती है।</value></data>
 </root>

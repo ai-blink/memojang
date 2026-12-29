@@ -216,7 +216,9 @@ public partial class SettingsWindow : Window
             return;
         }
 
-        CaptureExclusion.Apply(handle, _owner.IsCaptureExclusionRequested);
+        // This dialog covers the main window's notice line, so it has to say it too.
+        CaptureExclusionResult capture = CaptureExclusion.Apply(handle, _owner.IsCaptureExclusionRequested);
+        CaptureExclusionHint.Text = UiText.Get(capture.NeedsWarning ? "NoticeCaptureNotApplied" : "SettingsCaptureExclusionHint");
         int useDark = AppThemeService.IsDarkThemeActive ? 1 : 0;
         _ = DwmSetWindowAttribute(handle, DwmUseImmersiveDarkMode, ref useDark, sizeof(int));
     }

@@ -150,4 +150,5 @@
   <data name="SettingsAboutSubtitle" xml:space="preserve"><value>محرر نصوص وMarkdown خفيف لنظام Windows.</value></data>
   <data name="SettingsVersion" xml:space="preserve"><value>الإصدار {0}</value></data>
   <data name="SettingsOpenDataFolder" xml:space="preserve"><value>فتح مجلد الإعدادات</value></data>
+  <data name="NoticeCaptureNotApplied" xml:space="preserve"><value>لم يُطبَّق الاستبعاد من الالتقاط. قد تظهر هذه النافذة في لقطات الشاشة والتسجيلات ومشاركة الشاشة.</value></data>
 </root>

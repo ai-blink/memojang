@@ -150,4 +150,5 @@
   <data name="SettingsAboutSubtitle" xml:space="preserve"><value>Windows-এর জন্য হালকা টেক্সট ও Markdown সম্পাদক।</value></data>
   <data name="SettingsVersion" xml:space="preserve"><value>সংস্করণ {0}</value></data>
   <data name="SettingsOpenDataFolder" xml:space="preserve"><value>সেটিংস ফোল্ডার খুলুন</value></data>
+  <data name="NoticeCaptureNotApplied" xml:space="preserve"><value>ক্যাপচার থেকে বাদ দেওয়া প্রয়োগ হয়নি। এই উইন্ডোটি স্ক্রিনশট, রেকর্ডিং ও স্ক্রিন শেয়ারিংয়ে দেখা যেতে পারে।</value></data>
 </root>

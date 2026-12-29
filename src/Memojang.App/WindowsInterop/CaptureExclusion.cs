@@ -13,6 +13,9 @@ public sealed record CaptureExclusionResult(
     // so showing its literal text would mislead the user.
     private const int ErrorNotEnoughMemory = 8;
 
+    // Asked for but not in effect: the user must be told, because the switch alone still looks "on".
+    public bool NeedsWarning => IsEnabled && !IsProtected;
+
     public string StatusText => UiText.Get(StatusKey);
 
     public string DetailText

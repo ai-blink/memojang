@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Interop;
+using Memojang.App.Localization;
 using Memojang.App.Shell;
 using Memojang.App.WindowsInterop;
 
@@ -7,6 +8,8 @@ namespace Memojang.App;
 
 public partial class MainWindow
 {
+    private const string CaptureNoticeKey = "capture";
+
     private void CaptureExclusionMenuItem_Click(object sender, RoutedEventArgs e)
     {
         _captureExclusionRequested = CaptureExclusionMenuItem.IsChecked;
@@ -29,5 +32,18 @@ public partial class MainWindow
 
         PrivacyStatusText.Text = result.StatusText;
         PrivacyStatusText.ToolTip = result.DetailText;
+        ShowCaptureExclusionResult(result);
+    }
+
+    internal void ShowCaptureExclusionResult(CaptureExclusionResult result)
+    {
+        if (result.NeedsWarning)
+        {
+            ShowNotice(CaptureNoticeKey, UiText.Get("NoticeCaptureNotApplied"));
+        }
+        else
+        {
+            HideNotice(CaptureNoticeKey);
+        }
     }
 }

@@ -150,4 +150,5 @@
   <data name="SettingsAboutSubtitle" xml:space="preserve"><value>适用于 Windows 的轻量文本和 Markdown 编辑器。</value></data>
   <data name="SettingsVersion" xml:space="preserve"><value>版本 {0}</value></data>
   <data name="SettingsOpenDataFolder" xml:space="preserve"><value>打开设置文件夹</value></data>
+  <data name="NoticeCaptureNotApplied" xml:space="preserve"><value>未能应用捕获排除。此窗口可能会出现在截图、录屏和屏幕共享中。</value></data>
 </root>

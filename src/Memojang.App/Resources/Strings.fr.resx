@@ -150,4 +150,5 @@
   <data name="SettingsAboutSubtitle" xml:space="preserve"><value>Un éditeur de texte et Markdown léger pour Windows.</value></data>
   <data name="SettingsVersion" xml:space="preserve"><value>Version {0}</value></data>
   <data name="SettingsOpenDataFolder" xml:space="preserve"><value>Ouvrir le dossier des paramètres</value></data>
+  <data name="NoticeCaptureNotApplied" xml:space="preserve"><value>L'exclusion de capture n'est pas appliquée. Cette fenêtre peut apparaître dans les captures, les enregistrements et le partage d'écran.</value></data>
 </root>

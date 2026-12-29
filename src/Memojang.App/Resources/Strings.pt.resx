@@ -150,4 +150,5 @@
   <data name="SettingsAboutSubtitle" xml:space="preserve"><value>Um editor leve de texto e Markdown para Windows.</value></data>
   <data name="SettingsVersion" xml:space="preserve"><value>Versão {0}</value></data>
   <data name="SettingsOpenDataFolder" xml:space="preserve"><value>Abrir pasta de configurações</value></data>
+  <data name="NoticeCaptureNotApplied" xml:space="preserve"><value>A exclusão de captura não está aplicada. Esta janela pode aparecer em capturas, gravações e no compartilhamento de tela.</value></data>
 </root>

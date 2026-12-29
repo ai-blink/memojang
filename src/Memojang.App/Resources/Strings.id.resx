@@ -150,4 +150,5 @@
   <data name="SettingsAboutSubtitle" xml:space="preserve"><value>Editor teks dan Markdown yang ringan untuk Windows.</value></data>
   <data name="SettingsVersion" xml:space="preserve"><value>Versi {0}</value></data>
   <data name="SettingsOpenDataFolder" xml:space="preserve"><value>Buka folder pengaturan</value></data>
+  <data name="NoticeCaptureNotApplied" xml:space="preserve"><value>Pengecualian tangkapan tidak diterapkan. Jendela ini dapat muncul di tangkapan layar, rekaman, dan berbagi layar.</value></data>
 </root>

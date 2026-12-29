@@ -394,6 +394,8 @@
             </DockPanel>
         </Border>
 
+        <StackPanel x:Name="NoticePanel" DockPanel.Dock="Top" />
+
         <StatusBar x:Name="MainStatusBar" DockPanel.Dock="Bottom"
                    MinHeight="28"
                    Background="{DynamicResource AppControlBrush}"

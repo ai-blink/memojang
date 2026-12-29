@@ -150,4 +150,5 @@
   <data name="SettingsAboutSubtitle" xml:space="preserve"><value>A lightweight text and Markdown editor for Windows.</value></data>
   <data name="SettingsVersion" xml:space="preserve"><value>Version {0}</value></data>
   <data name="SettingsOpenDataFolder" xml:space="preserve"><value>Open settings folder</value></data>
+  <data name="NoticeCaptureNotApplied" xml:space="preserve"><value>Capture exclusion is not applied. This window can appear in screenshots, recordings, and screen sharing.</value></data>
 </root>

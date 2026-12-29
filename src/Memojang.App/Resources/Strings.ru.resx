@@ -150,4 +150,5 @@
   <data name="SettingsAboutSubtitle" xml:space="preserve"><value>Лёгкий редактор текста и Markdown для Windows.</value></data>
   <data name="SettingsVersion" xml:space="preserve"><value>Версия {0}</value></data>
   <data name="SettingsOpenDataFolder" xml:space="preserve"><value>Открыть папку настроек</value></data>
+  <data name="NoticeCaptureNotApplied" xml:space="preserve"><value>Исключение из захвата не применено. Это окно может быть видно на снимках экрана, в записях и при демонстрации экрана.</value></data>
 </root>
