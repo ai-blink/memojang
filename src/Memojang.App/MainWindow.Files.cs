@@ -44,13 +44,13 @@ public partial class MainWindow
         catch (IOException ex)
         {
             AppDiagnostics.Log($"OpenDocument sync IO failure path={filePath} {ex}");
-            MessageBox.Show(this, UiText.Format("MessageOpenFileFailed", ex.Message), "Memojang", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(this, UiText.Format("MessageOpenFileFailed", ex.Message), "memoJANG", MessageBoxButton.OK, MessageBoxImage.Error);
             return false;
         }
         catch (UnauthorizedAccessException ex)
         {
             AppDiagnostics.Log($"OpenDocument sync access failure path={filePath} {ex}");
-            MessageBox.Show(this, UiText.Format("MessageOpenFileFailed", ex.Message), "Memojang", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(this, UiText.Format("MessageOpenFileFailed", ex.Message), "memoJANG", MessageBoxButton.OK, MessageBoxImage.Error);
             return false;
         }
     }
@@ -101,21 +101,21 @@ public partial class MainWindow
         {
             AppDiagnostics.Log($"OpenDocument async IO failure path={filePath} {ex}");
             await WaitForDialogsAsync();
-            MessageBox.Show(this, UiText.Format("MessageOpenFileFailed", ex.Message), "Memojang", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(this, UiText.Format("MessageOpenFileFailed", ex.Message), "memoJANG", MessageBoxButton.OK, MessageBoxImage.Error);
             return false;
         }
         catch (UnauthorizedAccessException ex)
         {
             AppDiagnostics.Log($"OpenDocument async access failure path={filePath} {ex}");
             await WaitForDialogsAsync();
-            MessageBox.Show(this, UiText.Format("MessageOpenFileFailed", ex.Message), "Memojang", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(this, UiText.Format("MessageOpenFileFailed", ex.Message), "memoJANG", MessageBoxButton.OK, MessageBoxImage.Error);
             return false;
         }
         catch (Exception ex)
         {
             AppDiagnostics.Log($"OpenDocument async unexpected failure path={filePath} {ex}");
             await WaitForDialogsAsync();
-            MessageBox.Show(this, UiText.Format("MessageOpenFileFailed", ex.Message), "Memojang", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(this, UiText.Format("MessageOpenFileFailed", ex.Message), "memoJANG", MessageBoxButton.OK, MessageBoxImage.Error);
             return false;
         }
     }
@@ -257,7 +257,7 @@ public partial class MainWindow
             var answer = MessageBox.Show(
                 this,
                 UiText.Format("PromptEncodingLossy", saveEncoding.DisplayName),
-                "Memojang",
+                "memoJANG",
                 MessageBoxButton.OKCancel,
                 MessageBoxImage.Warning);
             if (answer != MessageBoxResult.OK)
@@ -287,13 +287,13 @@ public partial class MainWindow
         catch (IOException ex)
         {
             AppDiagnostics.Log($"SaveDocument IO failure path={targetPath} {ex}");
-            MessageBox.Show(this, UiText.Format("MessageSaveFileFailed", ex.Message), "Memojang", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(this, UiText.Format("MessageSaveFileFailed", ex.Message), "memoJANG", MessageBoxButton.OK, MessageBoxImage.Error);
             return false;
         }
         catch (UnauthorizedAccessException ex)
         {
             AppDiagnostics.Log($"SaveDocument access failure path={targetPath} {ex}");
-            MessageBox.Show(this, UiText.Format("MessageSaveFileFailed", ex.Message), "Memojang", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(this, UiText.Format("MessageSaveFileFailed", ex.Message), "memoJANG", MessageBoxButton.OK, MessageBoxImage.Error);
             return false;
         }
 

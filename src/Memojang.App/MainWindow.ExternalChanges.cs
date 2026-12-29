@@ -42,7 +42,7 @@ public partial class MainWindow
                     MessageBoxResult answer = MessageBox.Show(
                         this,
                         UiText.Format("PromptFileChangedReload", Path.GetFileName(_currentFilePath)),
-                        "Memojang",
+                        "memoJANG",
                         MessageBoxButton.YesNo,
                         MessageBoxImage.Question);
                     if (answer == MessageBoxResult.Yes)
@@ -67,7 +67,7 @@ public partial class MainWindow
                     MessageBox.Show(
                         this,
                         UiText.Format("MessageFileMissing", Path.GetFileName(_currentFilePath)),
-                        "Memojang",
+                        "memoJANG",
                         MessageBoxButton.OK,
                         MessageBoxImage.Warning);
                     break;

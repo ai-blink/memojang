@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
         mc:Ignorable="d"
-        Title="Memojang" Icon="Assets/Memojang.ico" Height="720" Width="1080" MinHeight="420" MinWidth="640"
+        Title="memoJANG" Icon="Assets/Memojang.ico" Height="720" Width="1080" MinHeight="420" MinWidth="640"
         WindowStyle="None"
         ResizeMode="CanResize"
         Closing="MainWindow_Closing"
@@ -285,7 +285,7 @@
                           Click="CaptureExclusionMenuItem_Click" />
             </MenuItem>
             <MenuItem x:Name="HelpMenuItem" Header="_Help" ItemContainerStyle="{StaticResource MenuBarItemStyle}">
-                <MenuItem x:Name="AboutMenuItem" Header="_About Memojang" IsEnabled="False" />
+                <MenuItem x:Name="AboutMenuItem" Header="_About memoJANG" IsEnabled="False" />
             </MenuItem>
         </Menu>
                 <Border Grid.Row="2"

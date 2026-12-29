@@ -16,7 +16,7 @@
   <data name="FindPreviousButton" xml:space="preserve"><value>Sebelumnya</value></data>
   <data name="FindReplacedCount" xml:space="preserve"><value>{0} diganti</value></data>
   <data name="GoToLineLabel" xml:space="preserve"><value>Nomor baris</value></data>
-  <data name="MenuAbout" xml:space="preserve"><value>Tent_ang Memojang</value></data>
+  <data name="MenuAbout" xml:space="preserve"><value>Tent_ang memoJANG</value></data>
   <data name="MenuAddTableRow" xml:space="preserve"><value>Tambah ba_ris tabel</value></data>
   <data name="MenuAppTheme" xml:space="preserve"><value>_Tema aplikasi</value></data>
   <data name="MenuCaptureExclusion" xml:space="preserve"><value>_Kecualikan jendela dari tangkapan layar</value></data>

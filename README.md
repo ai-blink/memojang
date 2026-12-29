@@ -1,10 +1,10 @@
-# Memojang
+# memoJANG
 
 > Windows 11용 가벼운 텍스트·Markdown 편집기
 
 **현재 버전: `0.1.0-preview.2`**
 
-Memojang은 메모장처럼 빠르고 익숙한 편집 경험에 Markdown과 표 미리 보기, 이미지 삽입, 창 캡처 제외 기능을 더한 .NET 10 WPF 앱입니다.
+memoJANG은 메모장처럼 빠르고 익숙한 편집 경험에 Markdown과 표 미리 보기, 이미지 삽입, 창 캡처 제외 기능을 더한 .NET 10 WPF 앱입니다.
 
 ## 주요 기능
 
@@ -23,7 +23,7 @@ Memojang은 메모장처럼 빠르고 익숙한 편집 경험에 Markdown과 표
 
 ## 포터블 배포
 
-Memojang은 Windows x64용 **자체 포함 포터블 폴더**로 게시할 수 있습니다. .NET Desktop Runtime 설치나 별도 설치 과정 없이 폴더 전체를 복사하거나 압축 해제한 뒤 `Memojang.App.exe`를 실행하면 됩니다.
+memoJANG은 Windows x64용 **자체 포함 포터블 폴더**로 게시할 수 있습니다. .NET Desktop Runtime 설치나 별도 설치 과정 없이 폴더 전체를 복사하거나 압축 해제한 뒤 `Memojang.App.exe`를 실행하면 됩니다.
 
 ```powershell
 dotnet publish .\src\Memojang.App\Memojang.App.csproj -p:PublishProfile=PreviewFolder
@@ -60,7 +60,7 @@ Start-Process .\src\Memojang.App\bin\Debug\net10.0-windows\Memojang.App.exe
 
 ## 유의 사항
 
-Memojang은 워드프로세서나 스프레드시트 편집기가 아닙니다. 창 캡처 제외는 Windows가 제공하는 최선형 기능이며, 모든 캡처 경로를 차단하는 DRM 기능이 아닙니다. 앱은 실제 적용 결과를 `표시됨`, `제외됨`, `제한됨`, `사용 불가` 상태로 보여 줍니다.
+memoJANG은 워드프로세서나 스프레드시트 편집기가 아닙니다. 창 캡처 제외는 Windows가 제공하는 최선형 기능이며, 모든 캡처 경로를 차단하는 DRM 기능이 아닙니다. 앱은 실제 적용 결과를 `표시됨`, `제외됨`, `제한됨`, `사용 불가` 상태로 보여 줍니다.
 
 ## 프로젝트 구성
 

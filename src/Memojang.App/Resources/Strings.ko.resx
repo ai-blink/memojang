@@ -16,7 +16,7 @@
   <data name="FindPreviousButton" xml:space="preserve"><value>이전</value></data>
   <data name="FindReplacedCount" xml:space="preserve"><value>{0}개 바꿈</value></data>
   <data name="GoToLineLabel" xml:space="preserve"><value>줄 번호</value></data>
-  <data name="MenuAbout" xml:space="preserve"><value>Memojang 정보(_A)</value></data>
+  <data name="MenuAbout" xml:space="preserve"><value>memoJANG 정보(_A)</value></data>
   <data name="MenuAddTableRow" xml:space="preserve"><value>표 행 추가(_R)</value></data>
   <data name="MenuAppTheme" xml:space="preserve"><value>앱 테마(_T)</value></data>
   <data name="MenuCaptureExclusion" xml:space="preserve"><value>창을 캡처에서 제외(_E)</value></data>

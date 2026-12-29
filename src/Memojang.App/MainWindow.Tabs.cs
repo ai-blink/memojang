@@ -335,7 +335,7 @@ public partial class MainWindow
             _recentFilePaths.Remove(filePath);
             UpdateRecentFilesMenu();
             SavePersistentSettings();
-            MessageBox.Show(this, UiText.Format("MessageOpenFileFailed", filePath), "Memojang", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(this, UiText.Format("MessageOpenFileFailed", filePath), "memoJANG", MessageBoxButton.OK, MessageBoxImage.Error);
             return;
         }
 

@@ -16,7 +16,7 @@
   <data name="FindPreviousButton" xml:space="preserve"><value>Anterior</value></data>
   <data name="FindReplacedCount" xml:space="preserve"><value>{0} reemplazos</value></data>
   <data name="GoToLineLabel" xml:space="preserve"><value>Número de línea</value></data>
-  <data name="MenuAbout" xml:space="preserve"><value>_Acerca de Memojang</value></data>
+  <data name="MenuAbout" xml:space="preserve"><value>_Acerca de memoJANG</value></data>
   <data name="MenuAddTableRow" xml:space="preserve"><value>Agregar _fila a la tabla</value></data>
   <data name="MenuAppTheme" xml:space="preserve"><value>_Tema de la aplicación</value></data>
   <data name="MenuCaptureExclusion" xml:space="preserve"><value>_Excluir la ventana de la captura</value></data>

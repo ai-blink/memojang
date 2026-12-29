@@ -141,7 +141,7 @@ public partial class MainWindow : Window
     {
         if (!MarkdownTableHelper.TryAddRow(EditorTextBox.Text, EditorTextBox.CaretIndex, GetLineEndingValue(), out string updatedText))
         {
-            MessageBox.Show(this, UiText.Get("MessageCursorInsideTable"), "Memojang", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show(this, UiText.Get("MessageCursorInsideTable"), "memoJANG", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
 
@@ -425,7 +425,7 @@ public partial class MainWindow : Window
             : GetDocumentName(_activeDocumentTab);
         string dirtyMarker = _hasUnsavedChanges ? "*" : string.Empty;
 
-        Title = $"{dirtyMarker}{documentName} - Memojang";
+        Title = $"{dirtyMarker}{documentName} - memoJANG";
         UpdateTabStrip();
     }
 
@@ -439,7 +439,7 @@ public partial class MainWindow : Window
         var result = MessageBox.Show(
             this,
             UiText.Get("PromptSaveChanges"),
-            "Memojang",
+            "memoJANG",
             MessageBoxButton.YesNoCancel,
             MessageBoxImage.Warning);
 

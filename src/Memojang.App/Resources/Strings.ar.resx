@@ -16,7 +16,7 @@
   <data name="FindPreviousButton" xml:space="preserve"><value>السابق</value></data>
   <data name="FindReplacedCount" xml:space="preserve"><value>تم استبدال {0}</value></data>
   <data name="GoToLineLabel" xml:space="preserve"><value>رقم السطر</value></data>
-  <data name="MenuAbout" xml:space="preserve"><value>حول Memojang(_A)</value></data>
+  <data name="MenuAbout" xml:space="preserve"><value>حول memoJANG(_A)</value></data>
   <data name="MenuAddTableRow" xml:space="preserve"><value>إضافة صف للجدول(_R)</value></data>
   <data name="MenuAppTheme" xml:space="preserve"><value>مظهر التطبيق(_T)</value></data>
   <data name="MenuCaptureExclusion" xml:space="preserve"><value>استثناء النافذة من الالتقاط(_E)</value></data>

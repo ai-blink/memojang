@@ -108,7 +108,7 @@ public partial class MainWindow
             return true;
         }
 
-        MessageBox.Show(this, UiText.Format("MessageInvalidLineNumber", maxLine), "Memojang", MessageBoxButton.OK, MessageBoxImage.Information);
+        MessageBox.Show(this, UiText.Format("MessageInvalidLineNumber", maxLine), "memoJANG", MessageBoxButton.OK, MessageBoxImage.Information);
         lineNumber = 0;
         return false;
     }

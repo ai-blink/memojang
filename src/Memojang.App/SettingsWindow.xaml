@@ -46,7 +46,7 @@
                 <StackPanel Orientation="Horizontal" Margin="8,4,8,20">
                     <Image Source="Assets/Memojang.ico" Width="28" Height="28" Margin="0,0,10,0" />
                     <StackPanel VerticalAlignment="Center">
-                        <TextBlock Text="Memojang" FontSize="15" FontWeight="SemiBold" />
+                        <TextBlock Text="memoJANG" FontSize="15" FontWeight="SemiBold" />
                         <TextBlock x:Name="SidebarSubtitleText" FontSize="11" Foreground="{DynamicResource AppMutedTextBrush}" />
                     </StackPanel>
                 </StackPanel>
@@ -149,7 +149,7 @@
 
                     <StackPanel x:Name="AboutPanel" Visibility="Collapsed">
                         <Image Source="Assets/Memojang.ico" Width="48" Height="48" HorizontalAlignment="Left" />
-                        <TextBlock Margin="0,14,0,0" FontSize="24" FontWeight="SemiBold" Text="Memojang" />
+                        <TextBlock Margin="0,14,0,0" FontSize="24" FontWeight="SemiBold" Text="memoJANG" />
                         <TextBlock x:Name="AboutSubtitleText" Margin="0,6,0,16" TextWrapping="Wrap" Foreground="{DynamicResource AppMutedTextBrush}" />
                         <Border Style="{StaticResource SettingsCardStyle}">
                             <DockPanel>

@@ -216,7 +216,7 @@ public partial class MainWindow
     {
         if (string.IsNullOrWhiteSpace(_currentFilePath))
         {
-            MessageBox.Show(this, UiText.Get("MessageSaveMarkdownBeforeImages"), "Memojang", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show(this, UiText.Get("MessageSaveMarkdownBeforeImages"), "memoJANG", MessageBoxButton.OK, MessageBoxImage.Information);
             if (!SaveDocument(saveAs: true, forcedMode: DocumentMode.Markdown))
             {
                 return false;
@@ -228,14 +228,14 @@ public partial class MainWindow
             return true;
         }
 
-        MessageBox.Show(this, UiText.Get("MessageImagesMarkdownOnly"), "Memojang", MessageBoxButton.OK, MessageBoxImage.Information);
+        MessageBox.Show(this, UiText.Get("MessageImagesMarkdownOnly"), "memoJANG", MessageBoxButton.OK, MessageBoxImage.Information);
         return false;
     }
 
     private void ShowImageAttachmentFailedMessage(Exception ex)
     {
         AppDiagnostics.Log($"Attach image failure {ex}");
-        MessageBox.Show(this, UiText.Format("MessageAttachImageFailed", ex.Message), "Memojang", MessageBoxButton.OK, MessageBoxImage.Error);
+        MessageBox.Show(this, UiText.Format("MessageAttachImageFailed", ex.Message), "memoJANG", MessageBoxButton.OK, MessageBoxImage.Error);
     }
 
     private void InsertMarkdownImageLinks(IEnumerable<string> markdownLinks)
