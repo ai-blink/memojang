@@ -22,7 +22,14 @@ public partial class MainWindow : Window
     private string _lineEndingName = LineEnding.Crlf;
 
     public MainWindow()
+        : this(new AppSettingsStore(), new SessionStore())
     {
+    }
+
+    internal MainWindow(AppSettingsStore settingsStore, SessionStore sessionStore)
+    {
+        _settingsStore = settingsStore;
+        _sessionStore = sessionStore;
         InitializeComponent();
         FlowDirection = UiText.FlowDirection;
         ApplyLocalizedText();
@@ -392,10 +399,28 @@ public partial class MainWindow : Window
         ApplyCaptureExclusion();
     }
 
-    private void SetEditorText(string text, bool hasUnsavedChanges, TextFileEncoding fileEncoding)
+    // All tabs share one text box and WPF records a programmatic Text change as undoable, so Ctrl+Z after showing
+    // another document would pull the previous document's text into it. Turning undo off drops that history.
+    private void ShowDocumentText(string text)
+    {
+        EditorTextBox.IsUndoEnabled = false;
+        EditorTextBox.Text = text;
+        EditorTextBox.IsUndoEnabled = true;
+    }
+
+    // keepUndo is only for re-reading the same document, where undo may bring back the user's own edits.
+    private void SetEditorText(string text, bool hasUnsavedChanges, TextFileEncoding fileEncoding, bool keepUndo = false)
     {
         _isSettingEditorText = true;
-        EditorTextBox.Text = text;
+        if (keepUndo)
+        {
+            EditorTextBox.Text = text;
+        }
+        else
+        {
+            ShowDocumentText(text);
+        }
+
         EditorTextBox.CaretIndex = 0;
         _isSettingEditorText = false;
 

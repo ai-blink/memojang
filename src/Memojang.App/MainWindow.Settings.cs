@@ -6,7 +6,7 @@ namespace Memojang.App;
 
 public partial class MainWindow
 {
-    private readonly AppSettingsStore _settingsStore = new();
+    private readonly AppSettingsStore _settingsStore;
 
     private void InitializePersistentSettings()
     {

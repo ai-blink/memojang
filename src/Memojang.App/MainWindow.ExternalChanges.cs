@@ -84,7 +84,7 @@ public partial class MainWindow
             int caretIndex = EditorTextBox.CaretIndex;
             DecodedText decoded = TextFileCodec.Read(path);
             _fileStamp = FileStamp.Read(path);
-            SetEditorText(decoded.Text, hasUnsavedChanges: false, decoded.Encoding);
+            SetEditorText(decoded.Text, hasUnsavedChanges: false, decoded.Encoding, keepUndo: true);
             EditorTextBox.CaretIndex = Math.Min(caretIndex, EditorTextBox.Text.Length);
             AppDiagnostics.Log($"External change reloaded path={path} encoding={decoded.Encoding.DisplayName}");
         }

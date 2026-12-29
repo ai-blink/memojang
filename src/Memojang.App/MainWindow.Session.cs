@@ -6,7 +6,7 @@ namespace Memojang.App;
 
 public partial class MainWindow
 {
-    private readonly SessionStore _sessionStore = new();
+    private readonly SessionStore _sessionStore;
     private bool _sessionRestoreEnabled = true;
 
     private bool TryRestoreSession()

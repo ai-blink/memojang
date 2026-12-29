@@ -55,7 +55,7 @@ public partial class MainWindow
         _documentMode = tab.Mode;
 
         _isSettingEditorText = true;
-        EditorTextBox.Text = tab.Text;
+        ShowDocumentText(tab.Text);
 
         int selectionStart = Math.Clamp(tab.SelectionStart, 0, EditorTextBox.Text.Length);
         int selectionLength = Math.Clamp(tab.SelectionLength, 0, EditorTextBox.Text.Length - selectionStart);

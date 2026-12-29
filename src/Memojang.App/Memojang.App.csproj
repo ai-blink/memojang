@@ -12,6 +12,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="Memojang.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Resource Include="Assets\Memojang.ico" />
     <None Include="Assets\Memojang.png" />
   </ItemGroup>
