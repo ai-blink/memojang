@@ -112,7 +112,7 @@ public static class TextFileCodec
     public static async Task<DecodedText> ReadAsync(string path) => Decode(await File.ReadAllBytesAsync(path));
 
     public static void Write(string path, string text, TextFileEncoding encoding) =>
-        File.WriteAllBytes(path, Encode(text, encoding));
+        AtomicFile.Write(path, Encode(text, encoding));
 
     internal static void EnsureCodePagesRegistered()
     {
