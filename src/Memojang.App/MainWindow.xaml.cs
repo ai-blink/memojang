@@ -2,11 +2,13 @@ using System.IO;
 using System.Windows;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
+using System.Windows.Interop;
 using System.Windows.Media;
 using Microsoft.Win32;
 using Memojang.App.Localization;
 using Memojang.App.Shell;
 using Memojang.App.Theme;
+using Memojang.App.WindowsInterop;
 using MenuItem = System.Windows.Controls.MenuItem;
 
 namespace Memojang.App;
@@ -31,6 +33,7 @@ public partial class MainWindow : Window
         _settingsStore = settingsStore;
         _sessionStore = sessionStore;
         AskOverwriteChanged = ShowOverwriteChangedDialog;
+        IsDialogOpen = () => ModalState.IsBlocked(new WindowInteropHelper(this).Handle);
         InitializeComponent();
         FlowDirection = UiText.FlowDirection;
         ApplyLocalizedText();

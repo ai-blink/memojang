@@ -10,6 +10,11 @@ public partial class MainWindow
 {
     private const string UndecodedNoticeKey = "undecoded";
 
+    private readonly SemaphoreSlim _openQueue = new(1, 1);
+
+    // Replaceable so tests can pretend a dialog is open.
+    internal Func<bool> IsDialogOpen { get; set; }
+
     internal bool OpenDocument(string? filePath)
     {
         if (string.IsNullOrWhiteSpace(filePath))
@@ -57,17 +62,33 @@ public partial class MainWindow
             return false;
         }
 
-        if (!PrepareTabForOpen(filePath))
-        {
-            return true;
-        }
-
         try
         {
             AppDiagnostics.Log($"OpenDocument async start path={filePath}");
+            await WaitForDialogsAsync();
+            if (FindOpenTab(filePath) is DocumentTabState existing)
+            {
+                SelectDocumentTab(existing);
+                return true;
+            }
+
+            FileStamp? stamp = FileStamp.Read(filePath);
             DecodedText decoded = await TextFileCodec.ReadAsync(filePath);
+            await WaitForDialogsAsync();
+            if (_isBackupStopped)
+            {
+                return false;
+            }
+
+            // The user may have typed or switched tabs meanwhile, so the target tab is chosen only now, and nothing
+            // may be awaited between choosing it and filling it.
+            if (!PrepareTabForOpen(filePath))
+            {
+                return true;
+            }
+
             _currentFilePath = filePath;
-            _fileStamp = FileStamp.Read(filePath);
+            _fileStamp = stamp;
             _hasUndecodedBytes = decoded.HasUndecodedBytes;
             SetEditorText(decoded.Text, hasUnsavedChanges: false, decoded.Encoding);
             WarnAboutUndecodedBytes();
@@ -79,18 +100,21 @@ public partial class MainWindow
         catch (IOException ex)
         {
             AppDiagnostics.Log($"OpenDocument async IO failure path={filePath} {ex}");
+            await WaitForDialogsAsync();
             MessageBox.Show(this, UiText.Format("MessageOpenFileFailed", ex.Message), "Memojang", MessageBoxButton.OK, MessageBoxImage.Error);
             return false;
         }
         catch (UnauthorizedAccessException ex)
         {
             AppDiagnostics.Log($"OpenDocument async access failure path={filePath} {ex}");
+            await WaitForDialogsAsync();
             MessageBox.Show(this, UiText.Format("MessageOpenFileFailed", ex.Message), "Memojang", MessageBoxButton.OK, MessageBoxImage.Error);
             return false;
         }
         catch (Exception ex)
         {
             AppDiagnostics.Log($"OpenDocument async unexpected failure path={filePath} {ex}");
+            await WaitForDialogsAsync();
             MessageBox.Show(this, UiText.Format("MessageOpenFileFailed", ex.Message), "Memojang", MessageBoxButton.OK, MessageBoxImage.Error);
             return false;
         }
@@ -98,9 +122,26 @@ public partial class MainWindow
 
     internal async Task OpenDocumentsAsync(IReadOnlyList<string> filePaths)
     {
-        foreach (string filePath in filePaths)
+        await _openQueue.WaitAsync();
+        try
         {
-            await OpenDocumentAsync(filePath);
+            foreach (string filePath in filePaths)
+            {
+                await OpenDocumentAsync(filePath);
+            }
+        }
+        finally
+        {
+            _openQueue.Release();
+        }
+    }
+
+    // A dialog keeps handling messages, so a file handed over meanwhile could switch tabs under a save in progress.
+    private async Task WaitForDialogsAsync()
+    {
+        while (IsDialogOpen())
+        {
+            await Task.Delay(100);
         }
     }
 
@@ -110,6 +151,7 @@ public partial class MainWindow
         BringToFront();
         if (filePaths.Count == 0)
         {
+            await WaitForDialogsAsync();
             CreateNewDocumentTab(DocumentMode.PlainText);
             return;
         }

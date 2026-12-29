@@ -134,13 +134,14 @@ public partial class MainWindow
         return new SessionSnapshot { Tabs = tabs, ActiveIndex = activeIndex };
     }
 
+    private DocumentTabState? FindOpenTab(string filePath) =>
+        _documentTabs.FirstOrDefault(tab => IsSamePath(filePath, tab.FilePath));
+
     // Opening never overwrites another document: switch to the file's tab if it is already open, reuse a blank
     // untitled tab, otherwise open a new tab. Returns false when the existing tab was activated instead.
     private bool PrepareTabForOpen(string filePath)
     {
-        DocumentTabState? existing = _documentTabs.FirstOrDefault(tab =>
-            tab.FilePath is not null && Path.GetFullPath(tab.FilePath).Equals(Path.GetFullPath(filePath), StringComparison.OrdinalIgnoreCase));
-        if (existing is not null)
+        if (FindOpenTab(filePath) is DocumentTabState existing)
         {
             SelectDocumentTab(existing);
             return false;
