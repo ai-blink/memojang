@@ -115,6 +115,12 @@ public partial class MainWindow
 
     private bool TryPasteImageAttachment()
     {
+        if (!MarkdownImageAttachmentService.ShouldPasteAsImage(
+            Clipboard.ContainsText(), Clipboard.ContainsFileDropList(), Clipboard.ContainsImage()))
+        {
+            return false;
+        }
+
         if (Clipboard.ContainsFileDropList())
         {
             string[] imagePaths = Clipboard.GetFileDropList()

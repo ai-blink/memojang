@@ -4,6 +4,18 @@ using Memojang.App.Shell;
 
 public class MarkdownImageTests
 {
+    [Theory]
+    [InlineData(true, false, true, false)]
+    [InlineData(true, true, false, false)]
+    [InlineData(true, false, false, false)]
+    [InlineData(false, false, true, true)]
+    [InlineData(false, true, false, true)]
+    [InlineData(false, false, false, false)]
+    public void ShouldPasteAsImage_TextComesFirst(bool hasText, bool hasFiles, bool hasBitmap, bool expected)
+    {
+        Assert.Equal(expected, MarkdownImageAttachmentService.ShouldPasteAsImage(hasText, hasFiles, hasBitmap));
+    }
+
     [Fact]
     public void MarkdownPreviewParser_ParsesStandaloneImage()
     {

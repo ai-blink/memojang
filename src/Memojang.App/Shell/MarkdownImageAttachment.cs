@@ -19,6 +19,9 @@ public static class MarkdownImageAttachmentService
         ".webp"
     };
 
+    // Excel, Word, and browsers put a picture of the text next to the text itself. In a text editor the text wins.
+    public static bool ShouldPasteAsImage(bool hasText, bool hasFiles, bool hasBitmap) => !hasText && (hasFiles || hasBitmap);
+
     public static bool IsSupportedImagePath(string filePath)
     {
         return SupportedImageExtensions.Contains(Path.GetExtension(filePath));
