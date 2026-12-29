@@ -377,11 +377,6 @@ public partial class MainWindow : Window
         SystemCommands.ShowSystemMenu(this, PointToScreen(clientPoint));
     }
 
-    private void MainWindow_SourceInitialized(object? sender, EventArgs e)
-    {
-        ApplyCaptureExclusion();
-    }
-
     // All tabs share one text box and WPF records a programmatic Text change as undoable, so Ctrl+Z after showing
     // another document would pull the previous document's text into it. Turning undo off drops that history.
     private void ShowDocumentText(string text)
